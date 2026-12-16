@@ -1,0 +1,14 @@
+{
+    "name": "Azaman",
+    "short_name": "Azaman",
+    "icons": [
+        {
+            "src": "/azaman%20.ico",
+            "sizes": "32x32",
+            "type": "image/x-icon"
+        }
+    ],
+    "theme_color": "#ffffff",
+    "background_color": "#ffffff",
+    "display": "standalone"
+}

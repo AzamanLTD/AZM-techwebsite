@@ -1,0 +1,228 @@
+@use "../../utils/responsive";
+
+.home__lock {
+  padding-top: 37rem;
+  position: relative;
+  height: 98.2rem;
+
+  @include responsive.media("<phone") {
+    padding-top: 8.9rem
+  }
+}
+
+.home__lock__heading {
+  width: 50.1rem;
+  margin-left: 21.7rem;
+  font-family: 'Aeonik';
+  font-style: normal;
+  font-weight: 500;
+  font-size: 7.05534rem;
+  line-height: 98.5%;
+  margin-top: 14rem;
+  letter-spacing: -0.015em;
+
+  color: #141414;
+
+  @include responsive.media("<phone") {
+    width: 26.7rem;
+    font-size: 4.5rem;
+    margin-left: 4.2rem;
+    margin-top: calc(17.3rem + 17.3rem);
+  }
+}
+
+.home__lock__body {
+  width: 46.5rem;
+  margin-left: 21.7rem;
+  margin-top: 2.8rem;
+
+  font-family: 'Aeonik';
+  font-style: normal;
+  font-weight: 400;
+  font-size: 2.5rem;
+  line-height: 98.5%;
+  letter-spacing: -0.015em;
+  color: #141414;
+
+  @include responsive.media("<phone") {
+    width: 25.2rem;
+    font-size: 1.6rem;
+    margin-left: 4.2rem;
+    margin-top: 2.1rem
+  }
+}
+
+.home__lock__button {
+  font-family: 'Aeonik';
+  font-style: normal;
+  font-weight: 500;
+  font-size: 2.4rem;
+  line-height: 98.5%;
+  letter-spacing: -0.015em;
+  color: #1D1D1D;
+  padding: 2.5rem 4.15rem;
+  margin: 2.8rem 0 0 21.7rem;
+  background: #F5F5F5;
+  border-radius: 8.7rem;
+  border: none;
+  cursor: pointer;
+  width: 21.5rem;
+  text-align: center;
+
+  @include responsive.media("<phone") {
+    margin-top: 3.226rem;
+    margin-left: 4.2rem;
+    padding: 1.622rem 2.6rem;
+    font-size: 1.58325rem;
+    width: 15rem;
+  }
+}
+
+.home__lock__illustration {
+  opacity: 0.0;
+  position: absolute;
+  top: calc(5.35rem + 5.35rem);
+  left: 87.4rem;
+  height: 59rem;
+  width: 42.257rem;
+
+  @include responsive.media("<phone") {
+    opacity: 1.0;
+    top: 15rem;
+    left: 4.4rem;
+    pointer-events: none;
+  }
+}
+
+.home__lock__illustration svg {
+  position: absolute;
+  bottom: 0;
+  height: 59rem;
+  width: 42.257rem;
+  border-radius: 2.928rem;
+
+  @include responsive.media("<phone") {
+    width: 26.818rem;
+    height: 14.54rem;
+    border-radius: 1.31936rem;
+    transform: rotate(-35.95deg);
+  }
+}
+
+.home__lock__cards {
+  svg {
+    position: absolute;
+    top: 0;
+    opacity: 0;
+
+    &:nth-of-type(1) {
+      opacity: 1;
+    }
+  }
+}
+
+.home__locked__cards {
+  svg {
+    position: absolute;
+    top: 0;
+    opacity: 0;
+  }
+}
+
+.pad-1 {
+  transform: translateX(-2.9rem);
+}
+
+.home__lock__cards svg,
+.home__locked__cards svg {
+  @include responsive.media ("<phone") {
+
+    .pad-1,
+    .pad-2,
+    .pad-3 {
+      opacity: 0 !important;
+    }
+  }
+}
+
+.home__lock__cards img,
+.home__locked__cards img {
+  display: none;
+
+  @include responsive.media ("<phone") {
+    display: block;
+    transform: unset;
+    position: absolute;
+    height: 20rem;
+    width: 20rem;
+    transform: rotate(-35.95deg);
+    scale: 0.45;
+    transform-origin: 0% 0%;
+    top: 8.5rem;
+    left: -0.7rem;
+    object-position: top;
+    z-index: 4;
+  }
+}
+
+.home__locked__cards img {
+  @include responsive.media("<phone") {
+    opacity: 0;
+  }
+}
+
+#pad-1 {
+  height: 18.1rem;
+  width: 22.5rem;
+  top: 8.5rem;
+  left: -0.7rem;
+}
+
+#padl-1 {
+  height: 14.1rem;
+  width: 16.5rem;
+  top: 8.5rem;
+  left: -0.7rem;
+}
+
+#pad-2 {
+  height: 16.8rem;
+  width: 26.6rem;
+  top: 9.5rem;
+  left: 9.3rem;
+}
+
+#padl-2 {
+  height: 25.8rem;
+  width: 23.6rem;
+  top: 6.5rem;
+  left: 7.1rem;
+}
+
+#pad-3 {
+  height: 10.9rem;
+  width: 13.3rem;
+  top: -2.1rem;
+  left: 14.1rem;
+}
+
+#padl-3 {
+  height: 12.9rem;
+  width: 13.3rem;
+  top: -2.1rem;
+  left: 14.1rem;
+}
+
+#rive {
+  width: 48.618rem;
+  height: 24.54rem;
+  transform: rotate(-35.95deg);
+  animation: inherit;
+  position: absolute;
+  top: 9.8rem;
+  left: -6.7rem;
+
+  @include responsive.media("<phone") {
+    display: none !important;
+  }
+}

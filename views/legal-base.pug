@@ -1,0 +1,49 @@
+- const siteUrl = "https://www.azaman.me/"
+- const contactEmail = "sugru@azaman.me"
+- const effectiveDate = "July 1, 2026"
+
+block variables
+  - var pageTitle = "Azaman"
+  - var pageDescription = "Trade, save, shop, and pay — one app built for Ghana and Africa."
+  - var legalPage = ""
+
+doctype html
+html.legal(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    base(href="/")
+    title #{pageTitle} — Azaman
+    meta(name="description" content=pageDescription)
+    meta(name="robots" content="index, follow")
+    link(rel="apple-touch-icon" href="/azaman%20.ico")
+    link(rel="icon" type="image/x-icon" href="/azaman%20.ico")
+    link(rel="shortcut icon" type="image/x-icon" href="/favicon.ico")
+    link(rel="manifest" href="/site.webmanifest" crossorigin="use-credentials")
+    meta(name="theme-color" content="#ffffff")
+    link(href="/type.css" rel="stylesheet")
+    style
+      include ../public/main.css
+  body.legal
+    .home__hero__nav.legal__nav
+      img.site-logo(src="images/azaman.webp" alt="Azaman" width="694" height="675" decoding="async")
+    main.legal__main
+      block content
+    .home__footer__foot
+      .home__footer__left
+        if legalPage === "privacy"
+          a.home__footer__text.home__footer__share(href="/") Home
+            .home__footer__line
+        else
+          a.home__footer__text.home__footer__share(href="/privacy") Privacy Policy
+            .home__footer__line
+        h3.home__footer__text.home__footer__arrow &nearr;
+      p.home__footer__body (c) 2026 Azaman. All Rights Reserved.
+      .home__footer__right
+        if legalPage === "terms"
+          a.home__footer__text.home__footer__terms(href="/") Home
+            .home__footer__line.home__footer__line--right
+        else
+          a.home__footer__text.home__footer__terms(href="/terms") Terms of Use
+            .home__footer__line.home__footer__line--right
+        h3.home__footer__text.home__footer__arrow &nearr;

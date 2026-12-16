@@ -1,0 +1,26 @@
+@use "utils/variables";
+@use "utils/responsive";
+
+@use "base/reset";
+
+@use "shared/text";
+@use "shared/images";
+@use "shared/icons";
+@use "shared/layout";
+
+@use "base/base";
+
+@use "partials/footer/footer";
+@use "partials/header/header";
+@use "partials/preloader/preloader";
+
+@use "pages/home/hero";
+@use "pages/home/mall";
+@use "pages/home/super";
+@use "pages/home/lock";
+@use "pages/home/card";
+@use "pages/home/footer" as footer2;
+@use "pages/home/virtual";
+@use "pages/home/nav";
+@use "pages/home/layer";
+@use "pages/legal/legal";

@@ -1,0 +1,530 @@
+@use "../../utils/responsive";
+
+.home__download {
+  height: 4.34rem;
+  padding-top: calc(2.1655rem + 2.1655rem);
+  padding-right: 12.7rem;
+  right: 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 1.24rem;
+  position: absolute;
+
+  svg {
+    height: 4.338rem;
+    width: 13.48rem;
+    border-radius: 0.775rem;
+    display: block;
+  }
+}
+
+.home__download__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #1D1D1D;
+  color: #FFFFFF;
+  padding: 1.2rem 3.2rem;
+  border-radius: 8.7rem;
+  font-family: 'Aeonik';
+  font-weight: 500;
+  font-size: 2.4rem;
+  line-height: 98.5%;
+  letter-spacing: -0.015em;
+  text-decoration: none;
+  white-space: nowrap;
+
+  @include responsive.media("<phone") {
+    padding: 1.622rem 2.6rem;
+    font-size: 1.58325rem;
+  }
+}
+
+.home {
+  contain: paint;
+}
+
+.home__hero {
+  height: calc(61.1rem + 61.1rem);
+
+  @include responsive.media("<phone") {
+    height: 80.2rem;
+    padding-top: 6.055rem;
+  }
+
+  .home__download {
+    justify-content: center;
+    left: 0;
+    padding-top: unset;
+    gap: 1.6rem;
+    padding-right: unset;
+    margin: calc(1.9rem + 1.9rem) 0;
+    transform: translateY(7rem);
+
+    @include responsive.media("<phone") {
+      margin-top: unset;
+      transform: unset;
+    }
+
+    svg {
+      height: 5.6rem;
+      width: 17.4rem;
+      border-radius: 1rem;
+      display: block;
+
+      @include responsive.media("<phone") {
+        height: 4.2769rem;
+        width: 13.289rem;
+        border-radius: 0.7637rem;
+      }
+    }
+  }
+
+  .home__waitlist {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    margin: calc(1.9rem + 1.9rem) 0;
+    transform: translateY(7rem);
+    padding: 0 4.2rem;
+
+    @include responsive.media("<phone") {
+      margin-top: unset;
+      transform: unset;
+      padding: 0 3.5rem;
+    }
+  }
+
+  .home__waitlist__form {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    width: 100%;
+    max-width: 52rem;
+    padding: 0.6rem;
+    background: #F5F5F5;
+    border-radius: 8.7rem;
+
+    @include responsive.media("<phone") {
+      flex-direction: column;
+      gap: 0.6rem;
+      padding: 0.6rem;
+      border-radius: 2.4rem;
+      max-width: 31.3rem;
+    }
+
+    &.is-success {
+      .home__waitlist__input,
+      .home__waitlist__button {
+        display: none;
+      }
+
+      .home__waitlist__message {
+        width: 100%;
+        padding: 1.8rem 2.4rem;
+      }
+    }
+  }
+
+  .home__waitlist__input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    padding: 1.9rem 2.4rem;
+    font-family: 'Aeonik';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 2.4rem;
+    line-height: 98.5%;
+    letter-spacing: -0.015em;
+    color: #1D1D1D;
+    outline: none;
+    user-select: text;
+    -webkit-user-select: text;
+
+    @include responsive.media("<phone") {
+      width: 100%;
+      padding: 1.4rem 1.8rem;
+      font-size: 1.58325rem;
+      text-align: center;
+    }
+
+    &::placeholder {
+      color: rgba(29, 29, 29, 0.45);
+    }
+  }
+
+  .home__waitlist__button {
+    flex-shrink: 0;
+    border: none;
+    cursor: pointer;
+    background: #1D1D1D;
+    color: #FFFFFF;
+    padding: 1.9rem 3.2rem;
+    border-radius: 8.7rem;
+    font-family: 'Aeonik';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 2.4rem;
+    line-height: 98.5%;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+
+    @include responsive.media("<phone") {
+      width: 100%;
+      padding: 1.622rem 2.6rem;
+      font-size: 1.58325rem;
+      border-radius: 8.7rem;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+  }
+
+  .home__waitlist__message {
+    margin: 0;
+    padding: 0 2.4rem;
+    font-family: 'Aeonik';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 2.4rem;
+    line-height: 98.5%;
+    letter-spacing: -0.015em;
+    text-align: center;
+    color: #1D1D1D;
+
+    @include responsive.media("<phone") {
+      font-size: 1.58325rem;
+      padding: 1.4rem 1.8rem;
+    }
+
+    &[hidden] {
+      display: none;
+    }
+  }
+}
+
+.home__waitlist__confetti {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 20;
+  display: block !important;
+}
+
+.home__hero__nav {
+  padding-top: 5.596rem;
+  display: flex;
+  margin: 0 10.9rem;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  width: calc(100% - 21.8rem);
+  z-index: 3;
+
+  > .site-logo {
+    height: 5.2rem;
+  }
+
+  @include responsive.media("<phone") {
+    padding-top: 2.6rem;
+    margin-right: 3.5rem;
+    margin-left: 4.2rem;
+    position: absolute;
+    top: 0;
+    width: 31.3rem;
+    z-index: 2;
+
+    > .site-logo {
+      height: 2.7rem;
+    }
+  }
+}
+
+.home__hero__navDrop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 7.4rem;
+  gap: 0.65rem;
+  border-radius: 8.7rem;
+  background: #F5F5F5;
+  color: transparent;
+  width: 7.4rem;
+  cursor: pointer;
+  text-decoration: none;
+
+  .home__hero__navIcon svg {
+    height: 2.4rem;
+    width: 2.4rem;
+    display: block;
+    margin-top: 1rem;
+  }
+
+  @include responsive.media("<phone") {
+    height: 4.455rem;
+    width: 11.8rem !important;
+    border-radius: 5.255rem;
+    color: #1d1d1d !important;
+
+    .home__hero__navIcon svg {
+      display: none;
+    }
+  }
+}
+
+.home__hero__navOptions {
+  height: 15rem;
+  width: 34.5rem;
+  right: 0;
+  top: 15.6rem;
+  position: absolute;
+
+  svg {
+    width: inherit;
+    height: inherit;
+    display: block;
+  }
+
+  @include responsive.media("<phone") {
+    height: 7rem;
+    width: 13.5rem;
+    top: 7.7rem;
+  }
+}
+
+.home__hero__navLinks {
+  display: grid;
+  font-family: 'Aeonik';
+  font-style: normal;
+  font-weight: 500;
+  font-size: 2.4rem;
+  line-height: 98.5%;
+  letter-spacing: -0.015em;
+  color: #1D1D1D;
+  position: absolute;
+  top: 2.5rem;
+  left: 8.8rem;
+  gap: 4.8rem;
+
+  a::before {
+    content: "On the";
+  }
+
+  @include responsive.media("<phone") {
+    font-size: 1.4497rem;
+    top: 1.2rem;
+    left: 4.4rem;
+    gap: 1.5rem;
+
+    a::before {
+      content: "";
+    }
+
+    g {
+      transform: scale(1.5) translate(-1.3rem, -1.2rem);
+    }
+  }
+}
+
+.home__hero__navIcon {
+  @include responsive.media("<phone") {
+    display: none;
+  }
+}
+
+.home__hero__navText {
+  font-family: 'Aeonik';
+  font-style: normal;
+  font-weight: 500;
+  font-size: 2.4rem;
+  line-height: 98.5%;
+  letter-spacing: -0.015em;
+  color: inherit;
+
+  @include responsive.media("<phone") {
+    font-size: 1.4497rem;
+  }
+
+  &::after {
+    content: " Azaman";
+
+    @include responsive.media("<phone") {
+      content: "";
+    }
+  }
+}
+
+.home__hero__cards {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  top: calc(1rem + 1rem);
+
+  img {
+    object-fit: contain;
+    border-radius: 2.1rem;
+  }
+
+  @include responsive.media("<phone") {
+    top: -1rem
+  }
+}
+
+.home__hero__cards figure {
+  position: absolute;
+  display: block;
+
+  &:nth-of-type(1) {
+    width: 52.94rem;
+    height: 30.62rem;
+    top: 36.4rem;
+    left: -19.5rem;
+    transform: rotate(calc(180deg - 146.699deg));
+
+    @include responsive.media("<phone") {
+      width: 24.834rem;
+      height: 14.805rem;
+      left: 30.1rem;
+      top: 46.6rem;
+      border-radius: 1.3rem;
+      transform: rotate(44.94deg);
+      visibility: unset !important;
+    }
+  }
+
+  &:nth-of-type(2) {
+    transform: rotate(342.2deg);
+    left: 72.5rem;
+    top: 74.4rem;
+    width: 67.94rem;
+    height: 36rem;
+
+    @include responsive.media("<phone") {
+      width: 27.307rem;
+      height: 14.805rem;
+      left: -13.3rem;
+      top: 47.3rem;
+      border-radius: 1.34342rem;
+      transform: rotate(46.03deg);
+      visibility: unset !important
+    }
+  }
+
+  &:nth-of-type(3) {
+    transform: rotate(40.2003deg);
+    height: 32rem;
+    width: 67.94rem;
+    top: 20.5rem;
+    left: 110.5rem;
+
+    @include responsive.media("<phone") {
+      width: 24.834rem;
+      height: 14.05rem;
+      left: 20rem;
+      top: 6.1rem;
+      border-radius: 1.343rem;
+      transform: rotate(-17.59deg);
+      visibility: unset !important
+    }
+  }
+
+  @include responsive.media('<phone') {
+    &.leave {
+      opacity: 1 !important;
+    }
+  }
+}
+
+.home__text {
+  margin: calc(5.45rem + 5.45rem + 7.4rem) auto 0;
+  transform: translateY(7rem);
+  display: grid;
+  justify-content: center;
+
+  @include responsive.media("<phone") {
+    margin-top: 16rem;
+    transform: unset
+  }
+}
+
+.home__text__pre {
+  font-family: 'Aeonik';
+  font-style: normal;
+  font-weight: 400;
+  font-size: 2.4rem;
+  line-height: 98.5%;
+  text-align: center;
+  color: #141414;
+  padding-right: 6.85rem;
+  margin-bottom: -0.1rem;
+
+  @include responsive.media("<phone") {
+    padding-right: 5.5rem;
+    font-size: 1.8rem;
+  }
+}
+
+.home__text__heading {
+  font-family: 'Nohemi';
+  font-style: normal;
+  font-weight: 900;
+  font-size: 12.1062rem;
+  line-height: 95.5%;
+  text-align: center;
+  letter-spacing: -0.01em;
+  color: #141414;
+  width: 80.5rem;
+
+  @include responsive.media("<phone") {
+    width: 37.4rem;
+    font-size: 7.36577rem;
+    line-height: 96%;
+    margin: 0 auto;
+  }
+}
+
+.home__text__body {
+  font-family: 'Aeonik';
+  font-style: normal;
+  font-weight: 400;
+  font-size: 2.27421rem;
+  line-height: 98.5%;
+  text-align: center;
+  letter-spacing: -0.015em;
+  color: #141414;
+  width: 45.2rem;
+  margin: 0.9rem auto;
+
+  @include responsive.media("<phone") {
+    width: 19.4rem;
+    font-size: 1.6rem;
+    margin-bottom: 4rem;
+
+  }
+}
+
+.home__hero__heading {
+  width: 72.359rem;
+  font-family: 'Aeonik';
+  font-style: normal;
+  font-weight: 400;
+  font-size: 6.94439rem;
+  line-height: 98.5%;
+  margin-top: 43.053rem;
+  margin-bottom: 3.2rem;
+  margin-left: 10.9rem;
+  letter-spacing: -0.015em;
+  color: #141414;
+
+  span {
+    font-weight: 500;
+    margin-left: 0.5ch;
+  }
+}

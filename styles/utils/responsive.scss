@@ -1,0 +1,20 @@
+@use "include-media/dist/include-media" as * with (
+  $breakpoints: (
+    "phone": 768px,
+    "tablet": 1024px,
+    "desktop": 1920px,
+  )
+);
+
+@forward "include-media/dist/include-media";
+
+%mobile {
+  @include media(">phone") {
+    display: none !important;
+  }
+}
+%desktop {
+  @include media("<phone") {
+    display: none !important;
+  }
+}

@@ -1,0 +1,150 @@
+extends ../legal-base.pug
+
+block variables
+  - var pageTitle = "Terms of Service"
+  - var pageDescription = "Terms and conditions governing your use of Azaman."
+  - var legalPage = "terms"
+
+block content
+  article.legal__doc
+    h1 Terms of Service
+    p.legal__meta Effective date: #{effectiveDate}
+
+    p
+      | These Terms of Service ("Terms") govern your access to and use of the Azaman mobile application, website at
+      |
+      a(href=siteUrl)= siteUrl
+      | , and related products and services (collectively, the "Services") provided by <strong>Azaman</strong> ("Azaman," "we," "us," or "our"). By creating an account or using the Services, you agree to these Terms. If you do not agree, do not use the Services.
+
+    h2 1. Eligibility
+
+    p To use the Services, you must:
+    ul
+      li Be at least 18 years old and legally capable of entering into a binding contract
+      li Be a resident of a country where the Services are available
+      li Provide accurate, complete, and current registration information
+      li Not be prohibited from using financial services under applicable law
+
+    p We may refuse, suspend, or terminate access if you do not meet eligibility requirements or if we suspect fraud, misuse, or regulatory non-compliance.
+
+    h2 2. Account Registration and Security
+
+    p You are responsible for maintaining the confidentiality of your login credentials and for all activity under your account. Notify us immediately at
+      |
+      a(href=`mailto:${contactEmail}`)= contactEmail
+      |  if you suspect unauthorized access.
+
+    p We may require identity verification (KYC) and additional documentation to comply with anti-money laundering, counter-terrorism financing, and other regulatory obligations. Failure to complete verification may limit or suspend your access to certain features.
+
+    h2 3. Description of Services
+
+    p Azaman provides digital financial and commerce services that may include, where available:
+    ul
+      li Sending and receiving money
+      li Savings and locked savings features
+      li In-app payments and checkout with participating merchants
+      li Virtual or physical payment cards
+      li Group savings (including Susu-style features)
+      li In-app messaging related to orders and transactions
+      li Marketplace or merchant discovery features
+
+    p Features may vary by location, account status, and partner availability. We may add, modify, or discontinue features at any time.
+
+    h2 4. Financial Services and Third-Party Partners
+
+    p Certain Services are provided in partnership with licensed banks, payment institutions, mobile money operators, card issuers, or other regulated entities. Your use of those Services may also be subject to their terms and policies.
+
+    p Azaman is not a bank unless expressly stated in a separate agreement. Funds held in connection with the Services may be maintained with regulated partners subject to applicable safeguarding requirements.
+
+    h2 5. Fees and Limits
+
+    p Fees, exchange rates, transaction limits, and applicable charges will be disclosed in the app before you confirm a transaction, unless otherwise required by law. We may change fees and limits with reasonable notice where permitted.
+
+    p You authorize us and our partners to debit applicable fees from your account balance or linked payment method.
+
+    h2 6. Acceptable Use
+
+    p You agree not to:
+    ul
+      li Use the Services for unlawful, fraudulent, or unauthorized purposes
+      li Provide false, misleading, or incomplete information
+      li Attempt to interfere with, disrupt, or reverse engineer the Services
+      li Use the Services to launder money, finance terrorism, or evade sanctions
+      li Harass, abuse, or defraud other users or merchants
+      li Circumvent security, verification, or transaction limits
+      li Use the Services on behalf of a third party without authorization
+
+    p We may investigate violations and cooperate with law enforcement or regulators as required.
+
+    h2 7. Transactions and Disputes
+
+    p You are responsible for reviewing transaction details before confirming a payment or transfer. Once authorized, transactions may be irreversible except where required by law or partner policy.
+
+    p Disputes with merchants or other users should first be addressed through in-app communication where available. We may assist with dispute resolution but are not responsible for goods or services provided by third parties.
+
+    h2 8. Savings, Cards, and Locked Features
+
+    p Savings, locked savings, and card features may include specific terms shown at the time of activation, including withdrawal restrictions, fees for early access, spending limits, and expiration rules. By enabling these features, you agree to those additional terms.
+
+    h2 9. Intellectual Property
+
+    p The Services, including software, design, trademarks, logos, and content, are owned by Azaman or its licensors and protected by intellectual property laws. You receive a limited, non-exclusive, non-transferable license to use the Services for personal, lawful purposes in accordance with these Terms.
+
+    h2 10. Electronic Communications
+
+    p You consent to receive communications electronically, including account notices, transaction confirmations, security alerts, and legal disclosures. Electronic communications satisfy any legal requirement that such communications be in writing.
+
+    h2 11. Disclaimer of Warranties
+
+    p THE SERVICES ARE PROVIDED "AS IS" AND "AS AVAILABLE" TO THE MAXIMUM EXTENT PERMITTED BY LAW. WE DISCLAIM ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.
+
+    p We do not guarantee uninterrupted, error-free, or secure operation of the Services. Availability may be affected by maintenance, network issues, partner outages, or events beyond our reasonable control.
+
+    h2 12. Limitation of Liability
+
+    p TO THE MAXIMUM EXTENT PERMITTED BY LAW, AZAMAN AND ITS AFFILIATES, DIRECTORS, EMPLOYEES, AND PARTNERS WILL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR ANY LOSS OF PROFITS, DATA, GOODWILL, OR BUSINESS OPPORTUNITY ARISING FROM YOUR USE OF THE SERVICES.
+
+    p OUR TOTAL LIABILITY FOR ANY CLAIM ARISING OUT OF OR RELATING TO THE SERVICES OR THESE TERMS WILL NOT EXCEED THE GREATER OF (A) THE AMOUNT OF FEES YOU PAID TO US IN THE THREE (3) MONTHS BEFORE THE EVENT GIVING RISE TO THE CLAIM, OR (B) ONE HUNDRED UNITED STATES DOLLARS (USD $100), EXCEPT WHERE LIABILITY CANNOT BE LIMITED BY APPLICABLE LAW.
+
+    h2 13. Indemnification
+
+    p You agree to indemnify and hold harmless Azaman and its affiliates, officers, directors, employees, and agents from any claims, losses, liabilities, damages, costs, and expenses (including reasonable legal fees) arising from your use of the Services, violation of these Terms, or infringement of any third-party rights.
+
+    h2 14. Suspension and Termination
+
+    p We may suspend or terminate your account or access to the Services at any time if we reasonably believe you have violated these Terms, pose a security or legal risk, or if required by law or a partner institution.
+
+    p You may close your account by contacting
+      |
+      a(href=`mailto:${contactEmail}`)= contactEmail
+      | , subject to settlement of outstanding transactions and legal retention requirements.
+
+    h2 15. Governing Law and Disputes
+
+    p These Terms are governed by the laws of the Republic of Ghana, without regard to conflict of law principles, except where mandatory local consumer protection laws apply in your jurisdiction.
+
+    p Before initiating formal proceedings, you agree to contact us to attempt to resolve the dispute informally. If unresolved, disputes shall be subject to the exclusive jurisdiction of the courts of Accra, Ghana, unless applicable law requires otherwise.
+
+    h2 16. Changes to These Terms
+
+    p We may update these Terms from time to time. Material changes will be notified through the app, website, email, or other reasonable means. Continued use of the Services after the effective date of updated Terms constitutes acceptance.
+
+    h2 17. General
+
+    ul
+      li If any provision of these Terms is found unenforceable, the remaining provisions remain in effect.
+      li Our failure to enforce any right or provision is not a waiver of that right or provision.
+      li You may not assign your rights under these Terms without our consent. We may assign our rights in connection with a merger, acquisition, or sale of assets.
+      li These Terms constitute the entire agreement between you and Azaman regarding the Services.
+
+    h2 18. Contact Us
+
+    p For questions about these Terms, contact:
+    p
+      strong Azaman
+      br
+      | Email:
+      a(href=`mailto:${contactEmail}`)= contactEmail
+      br
+      | Website:
+      a(href=siteUrl)= siteUrl

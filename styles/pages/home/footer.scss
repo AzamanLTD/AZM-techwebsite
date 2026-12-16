@@ -1,0 +1,320 @@
+@use "../../utils/responsive";
+
+.home__footer {
+  padding-top: calc(6rem + 6rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: calc(102.8rem - 17rem) !important;
+
+  .home__download {
+    justify-content: center;
+    left: 0;
+    padding: unset;
+    gap: 1rem;
+    padding-top: 4rem;
+    position: unset;
+  }
+
+  @include responsive.media("<phone") {
+    height: auto !important;
+    min-height: unset;
+    justify-content: flex-start;
+    padding-top: 4rem !important;
+    margin-top: 2rem;
+
+    .home__download {
+      padding-top: 3rem;
+      transform: unset;
+    }
+  }
+}
+
+.home__footer__heading {
+  width: 67.7rem;
+  margin: 0 auto;
+  font-family: 'Aeonik';
+  font-style: normal;
+  font-weight: 500;
+  font-size: 7.05534rem;
+  line-height: 98.5%;
+  text-align: center;
+  letter-spacing: -0.015em;
+  color: #141414;
+
+  @include responsive.media("<phone") {
+    width: 18.8rem;
+    font-size: 3.2rem;
+    transform: unset;
+  }
+}
+
+.home__footer__lead {
+  width: 52rem;
+  margin: 2.8rem auto 0;
+  font-family: 'Aeonik';
+  font-weight: 400;
+  font-size: 2.5rem;
+  line-height: 98.5%;
+  text-align: center;
+  letter-spacing: -0.015em;
+  color: #141414;
+
+  @include responsive.media("<phone") {
+    width: 26.2rem;
+    font-size: 1.6rem;
+    margin-top: 2.1rem;
+  }
+}
+
+.home__footer__mockup {
+  width: 49.982rem;
+  position: relative;
+  height: 45.6rem;
+  padding-top: 10.3rem;
+  margin: 0 auto;
+  pointer-events: none;
+
+  img {
+    object-position: top;
+  }
+
+  @include responsive.media("<phone") {
+    width: 31.168rem;
+    height: 34.2rem;
+    padding-top: 8.152rem;
+  }
+}
+
+.home__footer__foot {
+  min-height: calc(4.9rem + 4.9rem);
+  width: 100%;
+  background: #0F0F0F;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.992rem;
+  height: 9rem;
+  align-items: baseline;
+  padding: 1.4rem 10.6rem 0.8rem;
+
+  > * {
+    flex: 1;
+    width: 33%;
+  }
+
+  @include responsive.media("<phone") {
+    height: auto;
+    min-height: unset;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2.8rem 2rem 2.4rem;
+    gap: 1.6rem;
+    position: static;
+
+    > * {
+      flex: unset;
+      width: auto;
+    }
+  }
+}
+
+.home__footer__left,
+.home__footer__right {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+
+  @include responsive.media("<phone") {
+    justify-content: center;
+    width: auto;
+    gap: 1rem;
+  }
+
+  .home__footer__text {
+    flex: unset;
+    width: unset;
+    margin: 0;
+  }
+}
+
+.home__footer__right {
+  justify-content: flex-end;
+
+  @include responsive.media("<phone") {
+    justify-content: center;
+    gap: 1rem;
+  }
+}
+
+.home__footer__text {
+  font-family: 'Aeonik';
+  font-style: normal;
+  font-weight: 500;
+  font-size: 3.13rem;
+  line-height: 98.5%;
+  letter-spacing: -0.015em;
+  color: #FFFFFF;
+
+  &.home__footer__arrow {
+    flex: unset;
+    font-size: 4.5rem;
+    font-weight: 300;
+    width: unset;
+    transform: translateY(0.75rem);
+
+    @include responsive.media("<phone") {
+      font-size: 2.4rem;
+      transform: translateY(0.3rem);
+    }
+
+  }
+
+  @include responsive.media("<phone") {
+    width: auto;
+    margin: 0;
+    text-align: center !important;
+    font-size: 2rem;
+  }
+}
+
+a.home__footer__text {
+  text-underline-offset: 0.25em;
+  position: relative;
+
+  &.home__footer__share {
+    text-align: left;
+
+    @include responsive.media("<phone") {
+      text-decoration: underline;
+    }
+  }
+
+  &.home__footer__terms {
+    text-align: right;
+
+    @include responsive.media("<phone") {
+      text-decoration: underline;
+    }
+  }
+}
+
+.home__footer__line {
+  position: absolute;
+  left: 0;
+  bottom: -0.8rem;
+  height: 0.1rem;
+  width: 22.6rem;
+  background: #FFFFFF;
+  transform: scaleX(0);
+  transform-origin: 0% 50%;
+
+  &--right {
+    left: auto;
+    right: 0;
+    transform-origin: 100% 50%;
+  }
+
+  @include responsive.media("<phone") {
+    display: none;
+  }
+
+}
+
+.home__footer__body {
+  font-family: 'Aeonik';
+  font-style: normal;
+  font-weight: 300;
+  font-size: 1.417rem;
+  line-height: 99.5%;
+  text-align: center;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+
+  @include responsive.media("<phone") {
+    width: auto;
+    position: static;
+    font-size: 1.2rem;
+    order: unset;
+    text-align: center;
+    display: block;
+  }
+}
+
+.home__footer__time {
+  font-family: "SF Pro Display", sans-serif;
+  position: absolute;
+  top: 15.4rem;
+  left: 7.85rem;
+  font-size: 1.95rem;
+  font-weight: 700;
+  filter: drop-shadow(0rem 0rem 0.6rem #22222233);
+
+  @include responsive.media("<phone") {
+    top: 11.35rem;
+    left: 4.95rem;
+    font-size: 1.25rem;
+  }
+}
+
+.home__footer__cards {
+  width: 44.4rem;
+  height: 19.6rem;
+  position: absolute;
+  top: 24.4rem;
+  left: 2.8rem;
+  display: flex;
+
+  @include responsive.media ("<phone") {
+    width: 27.8rem;
+    height: 12.7rem;
+    top: 17rem;
+    left: 1.7rem;
+  }
+}
+
+.home__footer__card:nth-of-type(1) {
+  height: 100%;
+  background: #F9F9F9;
+  width: 3rem;
+  border-radius: 0 1.7rem 1.7rem 0;
+
+  @include responsive.media("<phone") {
+    width: 1.5rem;
+    border-radius: 0 1rem 1rem 0;
+  }
+}
+
+.home__footer__card:nth-of-type(2) {
+  height: 100%;
+  background: #442BDF;
+  width: 3.55rem;
+  border-radius: 1.7rem 0 0 1.7rem;
+  margin-left: auto;
+
+  @include responsive.media("<phone") {
+    width: 1.55rem;
+    border-radius: 1rem 0 0 1rem;
+  }
+}
+
+.home__footer__mainCard {
+  opacity: 0;
+
+  @include responsive.media("<phone") {
+    position: absolute;
+    top: 17.1rem;
+    left: -0.2rem;
+    height: 12.75rem;
+    width: 31.661rem;
+    opacity: 1;
+    z-index: 1;
+
+    svg {
+      position: absolute;
+      top: 0;
+      width: inherit;
+      height: inherit;
+    }
+  }
+}

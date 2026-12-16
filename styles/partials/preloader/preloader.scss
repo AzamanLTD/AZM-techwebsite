@@ -1,0 +1,89 @@
+@use "../../utils/responsive";
+@use "../../utils/variables";
+
+@use "../../shared/layout";
+
+.preloader {
+  @extend %full;
+  z-index: variables.$z-9;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  transform-origin: 100%;
+  position: fixed;
+  background: white;
+  height: 100vh;
+  width: 100vw;
+}
+
+.preloader__wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: fit-content;
+}
+
+.preloader__text {
+  span {
+    display: inline-block;
+  }
+}
+
+.preloader__number {
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  bottom: 0;
+}
+
+.site-logo {
+  width: auto;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  display: block;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.preloader__media {
+  height: 20rem;
+  width: fit-content;
+  display: flex;
+  justify-content: center;
+
+  &.leave {
+    position: absolute;
+    height: 5.2rem;
+    width: auto;
+    top: 5.596rem;
+    left: 10.9rem;
+  }
+
+  @include responsive.media("<phone") {
+    height: 10rem;
+
+    &.leave {
+      height: 2.7rem;
+      width: auto;
+      top: 2.6rem;
+      left: 4.2rem;
+    }
+  }
+}
+
+.preloader__loader {
+  height: 1rem;
+  width: 20rem;
+  background: black;
+  margin-top: 3rem;
+  border-radius: 999rem;
+  transform: scaleX(0);
+  transform-origin: 0% 50%;
+
+  @include responsive.media("<phone") {
+    height: 0.5rem;
+    width: 10rem;
+    margin-top: 1.8rem;
+  }
+}

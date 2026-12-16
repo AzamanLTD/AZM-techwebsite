@@ -1,0 +1,49 @@
+@use "../../utils/responsive";
+
+.card__wrapper {
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  pointer-events: none;
+
+  @include responsive.media("<phone") {
+    display: none;
+  }
+}
+
+#card {
+  position: absolute;
+  transform: rotate(342.2deg);
+  left: 72.5rem;
+  top: 74.4rem;
+  width: 67.94rem;
+  height: 36rem;
+
+  .card svg:first-of-type {
+    opacity: 1;
+  }
+
+  svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    position: absolute;
+    top: 0;
+    opacity: 0;
+
+  }
+
+  @include responsive.media("<phone") {
+    top: 298rem !important;
+    width: 19.775rem !important;
+    height: 11.673rem !important;
+    left: 9.219rem !important;
+    border-radius: 9.82235px !important;
+    transform: rotate(55deg) !important;
+
+    .card__lock svg {
+      opacity: 0 !important;
+    }
+  }
+}

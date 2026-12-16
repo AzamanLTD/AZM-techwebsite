@@ -1,0 +1,107 @@
+extends ../base.pug 
+
+block variables
+  - var template = "home"
+  - var privacyPolicyHref = "/privacy"
+  - var termsOfUseHref = "/terms"
+
+block content 
+  main.home#smooth-content
+    section.home__hero
+      .home__hero__wrapper
+        .home__hero__cards
+          figure
+            img(src="images/blue.png" alt="")
+          figure
+            img(src="images/aza.png" alt="")
+          figure
+            img(src="images/azagreen.png" alt="")
+
+
+        .home__text 
+          //- p.home__text__pre neobanking
+          h1.home__text__heading Azaman
+          p.home__text__body A new way to send and save money.
+
+        //- .home__download 
+        //-   include ../partials/store
+
+        .home__waitlist
+          include ../partials/waitlist
+
+    section.home__mall
+      h2.home__mall__heading(data-feature) Trusted shops nearby.
+      p.home__mall__body Discover local businesses on the map and order without the runaround.
+      .home__mall__illustration
+        include ../partials/mall
+      .home__mall__cards.variants
+        include ../partials/unlockedCard.html
+
+    section.home__super 
+      h2.home__super__heading(data-feature) Pick your own rate.
+      p.home__super__body Negotiate with real vendors and keep your Susu group in sync.
+      .home__super__illustration
+        include ../partials/super
+      .home__super__cards.variants
+        include ../partials/unlockedCard.html
+      figure.home__super__bg
+        img(src="images/cape-bg.webp" alt="" loading="lazy" decoding="async")
+
+    section.home__lock 
+      h2.home__lock__heading(data-feature) Lock your savings.
+      p.home__lock__body Set money aside for real goals and only break it when it's worth the cost.
+      button.home__lock__button Lock Card
+      canvas#rive
+      .home__lock__illustration
+        .home__lock__cards
+          include ../partials/unlockedCard.html
+        .home__locked__cards
+          include ../partials/lockedCard.html
+
+
+
+    aside.marker4
+    aside.marker5
+
+    section.home__footer(style="height: 0.1rem; padding-top:unset")
+      h2.home__footer__heading Get paid safely.
+      p.home__footer__lead Chat on every order and pay only when you're both happy.
+      .home__download 
+        include ../partials/store
+      figure.home__footer__mockup
+        img(src="images/mockup.webp" alt="" loading="lazy" decoding="async")
+        .home__footer__time #{`${new Date().toLocaleString("en-US", {hour: "numeric", minute: "numeric", hour12: false})}`}
+        .home__footer__cards
+          .home__footer__card
+          .home__footer__card
+        .home__footer__mainCard.variants
+          include ../partials/unlockedCard.html
+      .home__footer__foot 
+        .home__footer__left
+          a.home__footer__text.home__footer__share(href=privacyPolicyHref rel='noreferrer noopener') Privacy Policy
+            .home__footer__line
+          h3.home__footer__text.home__footer__arrow &nearr;
+        p.home__footer__body (c) 2026 Azaman. All Rights Reserved.
+        .home__footer__right
+          a.home__footer__text.home__footer__terms(href=termsOfUseHref rel='noreferrer noopener') Terms of Use
+            .home__footer__line.home__footer__line--right
+          h3.home__footer__text.home__footer__arrow &nearr;
+
+  .home__navigation
+    nav
+    nav
+    nav
+    nav
+    nav
+
+
+
+
+
+
+
+
+
+
+
+

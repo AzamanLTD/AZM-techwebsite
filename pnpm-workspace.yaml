@@ -1,0 +1,2 @@
+patchedDependencies:
+  include-media@2.0.0: patches/include-media@2.0.0.patch

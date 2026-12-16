@@ -1,0 +1,12 @@
+@use "../../utils/responsive";
+
+.hamburger {
+  @extend %mobile;
+  display: none;
+  @include responsive.media("<phone") {
+    display: block;
+    &:hover {
+      cursor: pointer;
+    }
+  }
+}
