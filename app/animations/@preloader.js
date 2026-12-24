@@ -25,14 +25,6 @@ export default function preloaded(loader, logo, destroy, onReady) {
             destroy()
           },
         })
-        gsap.to(".home__hero__navDrop", {
-          width: "30.1rem",
-          delay: 0.75,
-          onComplete: () =>
-            gsap.to(".home__hero__navDrop", {
-              color: "#1D1D1D",
-            }),
-        })
         new SplitType(".home__text__heading")
         gsap.fromTo(
           ".home__text__heading .char",

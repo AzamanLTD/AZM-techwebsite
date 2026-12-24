@@ -1,5 +1,13 @@
 @use "../../utils/responsive";
 
+// On a laptop the travelling card is always there, so its place on the first
+// screen stays empty.
+@include responsive.media(">=phone") {
+  .home__hero__cards figure:nth-of-type(2) {
+    visibility: hidden;
+  }
+}
+
 // On a phone the one travelling card stands in for the picture of it in each
 // section. Without the stage (less motion asked for) those pictures stay.
 @include responsive.media("<phone") {
@@ -45,7 +53,7 @@
     }
   }
 
-  html:not(.is-phone-stage) .layer__mall img {
+  html:not(.is-phone-stage) .layer__mall__tile {
     opacity: 1;
   }
 }

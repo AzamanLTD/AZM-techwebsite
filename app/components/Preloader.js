@@ -14,16 +14,18 @@ export default class Preloader extends Component {
     this.length = 0
     this.limit = 100
     this.assets = preloadables
-    this.total =
-      this.assets.critical.length +
-      Object.values(this.assets.textures).length +
-      Object.values(this.assets.exports).length
+    // The page's own letters count as one more thing to wait for.
+    this.total = this.assets.critical.length + 1
     this.create()
   }
 
   create() {
     this.assets.critical.forEach((src) => this.loadImage(src, true))
     this.assets.deferred.forEach((src) => this.loadImage(src, false))
+    const letters = ["900 1em Nohemi", "400 1em Aeonik", "500 1em Aeonik"].map((font) => document.fonts?.load(font))
+    // A slow font never keeps anyone out.
+    const patience = new Promise((resolve) => setTimeout(resolve, 2500))
+    Promise.race([Promise.allSettled(letters), patience]).then(() => this.onAssetLoaded())
   }
 
   loadImage(src, blocking) {

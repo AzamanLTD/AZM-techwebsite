@@ -1,5 +1,5 @@
 ### aza web
-Azaman website — [https://www.azaman.me/](https://www.azaman.me)
+Azaman website — [https://azaman.tech/](https://azaman.tech)
 
 ### Stack
   - Js

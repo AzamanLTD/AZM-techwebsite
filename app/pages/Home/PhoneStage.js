@@ -76,10 +76,13 @@ export default class PhoneStage {
     const e = ease(t)
     const [a, b] = [this.poses[i], this.poses[i + 1]]
     const mix = (key) => a[key] + (b[key] - a[key]) * e
+    // The last section can be taller than the screen. The card has landed by
+    // then, so it moves along with the page.
+    const past = Math.max(0, y - this.stops[this.stops.length - 1])
     // It tips as it flies, and lies flat where it lands.
     const tip = Math.sin(Math.PI * e)
     this.card.style.transform =
-      `translate3d(${mix("x") - this.width / 2}px, ${mix("y") - this.height / 2}px, 0) perspective(900px) ` +
+      `translate3d(${mix("x") - this.width / 2}px, ${mix("y") - past - this.height / 2}px, 0) perspective(900px) ` +
       `rotate(${mix("rotate")}deg) rotateY(${tip * 32}deg) rotateX(${tip * -14}deg) scale(${mix("scale") * (1 + tip * 0.06)})`
 
     const nearest = t < 0.5 ? i : i + 1

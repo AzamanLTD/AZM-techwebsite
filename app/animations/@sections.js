@@ -25,12 +25,11 @@ export default function createSections({ phone, loops }) {
     hero: timeline(),
 
     mall: text("mall")
-      .fromTo(".home__mall__illustration svg:nth-of-type(1)", { opacity: 0, scaleY: 0.85 }, { opacity: phone ? 0 : 1, scaleY: 1, duration: 0.5 }, wait + 0.1)
       .fromTo(".layer__mall > svg", { opacity: 0, scaleY: 0.2, transformOrigin: "50% 0%" }, { opacity: 1, scaleY: 1, duration: 0.55, ease: "back.out(2)" }, wait + 0.2)
       .fromTo(".layer__mall__sign", { opacity: 0, yPercent: 60 }, { opacity: 1, yPercent: 0, duration: 0.4 }, wait + 0.35)
       .fromTo(
-        ".layer__mall img",
-        { opacity: 0, scale: 0.4, rotateY: 0 },
+        ".layer__mall__tile",
+        { opacity: 0, scale: 0.4 },
         { opacity: 1, scale: 1, duration: 0.55, stagger: 0.09, ease: "back.out(1.9)", onComplete: () => loops.mall?.play() },
         wait + 0.35
       ),

@@ -66,3 +66,30 @@ test("each place the card can rest is in the page", async () => {
   assert.deepEqual(sections, ["hero", "mall", "chat", "split", "super", "lock", "footer"]);
   for (const section of sections) assert.match(html, new RegExp(`card-slot--${section}`));
 });
+
+test("a finger can move the page up and down, and nothing moves it sideways", () => {
+  const css = fs.readFileSync(path.join(__dirname, "../public/main.css"), "utf8");
+  // Without its own rule here, the root takes over the body's sideways rule and
+  // phones stop scrolling altogether.
+  assert.match(css, /html\.is-ready\{overflow-x:hidden;overflow-y:auto\}/);
+  assert.match(css, /overflow-x:clip/);
+});
+
+test("the awning and the cape wait until the page has placed them", () => {
+  const css = fs.readFileSync(path.join(__dirname, "../public/main.css"), "utf8");
+  assert.match(css, /\.layer\{[^}]*visibility:hidden/);
+  assert.match(css, /\.is-ready \.layer\{visibility:visible\}/);
+  assert.match(css, /\.layer__mall__tile img\.is-shown\{visibility:inherit\}/);
+});
+
+test("the shop has one card, and the Susu group has its people", async () => {
+  const html = await open();
+  assert.doesNotMatch(html, /card-black-2/);
+  assert.equal((html.match(/class="layer__mall__tile"/g) || []).length, 4);
+  const people = [...html.matchAll(/<figcaption>(\w+)<span>/g)].map((m) => m[1]);
+  assert.deepEqual(people, ["Pyrax", "Ibrah", "Lamar", "Bella", "Esi"]);
+});
+
+test("the script's address follows its content", async () => {
+  assert.match(await open(), /<script src="\/main\.js\?v=[0-9a-f]{10}">/);
+});

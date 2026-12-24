@@ -10,6 +10,14 @@
 
 html {
   overflow: hidden;
+
+  // The page moves up and down only. This has to sit on the root: a sideways
+  // rule on the body alone is handed to the window, which then refuses a
+  // finger's swipe in both directions.
+  &.is-ready {
+    overflow: hidden auto;
+  }
+
   font-size: calc(100vw / 1512 * 10);
 
   @include responsive.media("<phone") {
@@ -25,9 +33,8 @@ body {
   -webkit-user-drag: none;
   background: #FFFFFF;
 
-  // The travelling card is fixed to the screen, so nothing here may hold it.
-  @include responsive.media("<phone") {
-    overflow-x: hidden;
+  // Nothing beside the page can be reached with arrow keys or a sideways swipe.
+  @supports (overflow-x: clip) {
     overflow-x: clip;
   }
 }
@@ -90,7 +97,11 @@ section {
   // moves the picture and words down a little (--lift) to stay balanced.
   @include responsive.media("<phone") {
     --lift: 0rem;
-    --lift: max(0rem, (100svh - 66rem) * 0.3);
+
+    @supports (height: 100svh) {
+      --lift: max(0rem, (100svh - 66rem) * 0.3);
+    }
+
     height: auto;
     min-height: 66rem;
     min-height: max(66rem, 100svh);

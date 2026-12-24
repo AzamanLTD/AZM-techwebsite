@@ -1,6 +1,6 @@
 // Shared links from the Azaman app.
 //
-// A link such as https://azaman.me/business/BIZ-123 opens the app on a phone
+// A link such as https://azaman.tech/business/BIZ-123 opens the app on a phone
 // that has it. Everyone else, and every chat app that draws a preview, gets
 // the page made here: what was shared, a picture, and how to open it.
 //
@@ -16,7 +16,7 @@
 
 const express = require("express");
 
-const SITE = "https://azaman.me";
+const SITE = "https://azaman.tech";
 const ANDROID_APP = "com.azaman.app";
 const RELEASE_CERT =
   "D7:CB:D9:02:E2:F0:35:10:B9:56:B4:5D:F8:0D:20:B1:74:C5:9B:D3:9D:44:C5:E3:CB:7F:23:BF:4C:AF:6E:76";
