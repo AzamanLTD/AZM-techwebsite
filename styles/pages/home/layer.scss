@@ -4,12 +4,14 @@
   position: absolute;
   top: 0;
   pointer-events: none;
-  --topB: #D82D35;
+  --topB: #E4483A;
   --topW: #FBEEE5;
   --bottomW: #DCCABE;
 
   @include responsive.media("<phone") {
-    z-index: 3;
+    --lift: 0rem;
+    --lift: max(0rem, (100svh - 66rem) * 0.3);
+    z-index: 5;
   }
 }
 
@@ -21,61 +23,47 @@
   top: 146.2rem;
 
   @include responsive.media("<phone") {
-    display: none;
+    left: -5.93rem;
+    top: calc(var(--mallTop, 0px) + 3.9rem + var(--lift));
+    transform: scale(0.525);
+    transform-origin: 0 0;
   }
 
   img {
     position: absolute;
     top: 0;
     opacity: 0;
+    padding: 2rem;
+    border-radius: 3.6rem;
+    background: #F5F5F5;
+    object-fit: contain;
 
     &:nth-of-type(1) {
-      width: 30.5rem;
-      height: 2.9rem;
-      left: 33.4rem;
-      top: 14.7rem;
-      opacity: 1;
-
-      &[data-shop=ikea] {
-        height: 3.7rem
-      }
-
-      &[data-shop=sephora] {
-        height: 1.5rem;
-        top: 15.4rem;
-      }
+      width: 13.581rem;
+      height: 13.581rem;
+      left: 23.1rem;
+      top: 3.7rem;
     }
 
     &:nth-of-type(2) {
       width: 13.581rem;
       height: 13.581rem;
-      left: 23.1rem;
-      top: 3.7rem;
-      opacity: 1;
+      left: 59.8rem;
+      top: 33.2rem;
     }
 
     &:nth-of-type(3) {
       width: 13.581rem;
       height: 13.581rem;
-      left: 59.8rem;
-      top: 33.2rem;
-      opacity: 1;
+      left: 26rem;
+      top: 40.8rem;
     }
 
     &:nth-of-type(4) {
       width: 13.581rem;
       height: 13.581rem;
-      left: 26rem;
-      top: 40.8rem;
-      opacity: 1;
-    }
-
-    &:nth-of-type(5) {
-      width: 13.581rem;
-      height: 13.581rem;
       left: 10.6rem;
       top: 28.2rem;
-      opacity: 1;
     }
   }
 
@@ -88,16 +76,30 @@
   }
 }
 
+.layer__mall__sign {
+  position: absolute;
+  left: 33.4rem;
+  top: 13.4rem;
+  width: 30.5rem;
+  font-family: 'Aeonik';
+  font-weight: 500;
+  font-size: 4rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: #FFFFFF;
+}
+
 .layer__super {
   position: absolute;
-  top: 272rem;
+  top: 477.6rem;
   left: 85rem;
   width: 50rem;
   display: block;
   height: 53.1rem;
 
   @include responsive.media("<phone") {
-    top: 181.2rem;
+    top: calc(var(--superTop, 0px) + 16.6rem + var(--lift));
     left: 8.4rem;
     width: 22.447rem;
     height: 28.347rem;
@@ -107,36 +109,5 @@
     width: inherit;
     height: inherit;
     display: block;
-  }
-}
-
-.layer__cards {
-  position: absolute;
-  top: 445.8rem;
-  width: 100vw;
-  height: 102.8rem;
-  transform: translateY(33rem);
-
-  img {
-    padding: 20rem;
-    transform: translateY(-25.6rem);
-    height: 115%;
-    position: absolute;
-    opacity: 0;
-
-    &:nth-of-type(1) {
-      z-index: 1;
-      opacity: 1;
-    }
-  }
-
-  @include responsive.media("<phone") {
-    top: 306.1rem;
-
-    img {
-      height: 87.4rem;
-      transform: unset;
-      padding: unset;
-    }
   }
 }

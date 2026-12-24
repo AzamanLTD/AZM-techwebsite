@@ -1,34 +1,35 @@
 import gsap from "gsap/dist/gsap"
 
-export function cardSelcectRaise() {
-  return gsap.timeline({
-    scrollTrigger: {
-      trigger: "nav:nth-of-type(5)",
-      start: "0% 0%",
-      endTrigger: "nav:nth-of-type(5)",
-      end: "100% 70%",
-      onEnter: () => {
-        if (innerWidth < 768) return
-        gsap.set(".home__hero__nav", { autoAlpha: 0, delay: 0.3 })
-        gsap.to(".home__card, .layer__cards", { y: 0, duration: 0.8, ease: "ease" })
-      },
-      onLeaveBack: () => {
-        if (innerWidth < 768) return
-        gsap.set(".home__hero__nav", { autoAlpha: 1, delay: 0.3 })
-        gsap.to(".home__card, .layer__cards", { y: "33rem", duration: 0.8, ease: "ease" })
-      },
-    },
-  })
-}
-
-export function capeFlap() {
+// The cape moves in the wind. A laptop bends the drawing itself; a phone sways
+// it, which costs far less battery.
+export function capeFlap(phone) {
+  if (phone) {
+    return gsap.fromTo(
+      ".layer__super svg, .home__super__illustration > svg",
+      { skewX: -1.6, scaleX: 0.985 },
+      { skewX: 1.6, scaleX: 1.015, transformOrigin: "50% 0%", duration: 1.9, repeat: -1, yoyo: true, ease: "sine.inOut", paused: true }
+    )
+  }
   return gsap.to("feTurbulence", {
     duration: 3,
     repeat: -1,
     yoyo: true,
     ease: "none",
+    paused: true,
     attr: {
       baseFrequency: 0.005,
     },
   })
+}
+
+// Whose turn it is goes round the group.
+export function susuTurns() {
+  const faces = gsap.utils.toArray(".super__face")
+  let at = 0
+  const mark = () => {
+    faces.forEach((face, i) => face.classList.toggle("is-turn", i === at))
+    at = (at + 1) % faces.length
+  }
+  mark()
+  return gsap.timeline({ paused: true, repeat: -1 }).call(mark, null, 1.8).to({}, { duration: 0.001 })
 }

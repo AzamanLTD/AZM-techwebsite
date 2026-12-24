@@ -5,7 +5,7 @@
   position: relative;
 
   @include responsive.media("<phone") {
-    padding-top: calc(4.45rem + 4.45vh * 1.2);
+    padding-top: 8.9rem;
   }
 }
 
@@ -24,7 +24,7 @@
     width: 26.7rem;
     font-size: 4.5rem;
     margin-left: 4.2rem;
-    margin-top: calc(17.3rem + 17.3rem + 5.6rem);
+    margin-top: calc(36.6rem + var(--lift));
   }
 }
 
@@ -58,7 +58,7 @@
   @include responsive.media("<phone") {
     left: -1.5rem;
     transform: scale(0.525);
-    top: 0;
+    top: var(--lift);
   }
 }
 
@@ -82,63 +82,84 @@
   }
 }
 
-.home__super__illustration div {
+// The Susu group stands round the card. The bright one is next to receive.
+.super__ring {
+  position: relative;
   width: 40rem;
   height: 40rem;
   transform: translateY(-13rem);
   transform-origin: 50% 50%;
 }
 
-.home__super__illustration div svg {
+.super__face {
   position: absolute;
-  bottom: 0;
+  width: 8.4rem;
+  height: 8.4rem;
 
-  height: 59rem;
-  width: 42.257rem;
+  &:nth-of-type(1) { left: -5.2rem; top: 17.4rem; }
+  &:nth-of-type(2) { left: 1.6rem; top: 5.4rem; }
+  &:nth-of-type(3) { left: 16.9rem; top: 0; }
+  &:nth-of-type(4) { left: 32.2rem; top: 5.4rem; }
+  &:nth-of-type(5) { left: 39rem; top: 17.4rem; }
 
-  &:nth-of-type(1) {
-    height: 5rem;
-    width: 5rem;
-    left: -0.9rem;
-    top: 18.231rem;
-    transform: scale(1.225);
+  img {
+    display: block;
+    padding: 0.9rem;
+    border-radius: 2.8rem;
+    background: #F5F5F5;
+    object-fit: contain;
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.4s;
   }
 
-  &:nth-of-type(2) {
-    height: 3.29rem;
-    width: 10.7rem;
-    left: 2.4rem;
-    top: calc(-2.308rem - 3.29rem + 13rem);
-    transform: scale(1.225);
-
+  figcaption {
+    position: absolute;
+    left: 50%;
+    top: calc(100% - 1.4rem);
+    padding: 0.55rem 1.1rem;
+    border-radius: 2rem;
+    background: #442BDF;
+    color: #FFFFFF;
+    font-family: 'Aeonik';
+    font-weight: 500;
+    font-size: 1.5rem;
+    line-height: 1.1;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(-50%) scale(0.6);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s;
   }
 
-  &:nth-of-type(3) {
-    height: 5rem;
-    width: 5rem;
-    left: 18.6rem;
-    top: 1.55rem;
-    transform: scale(1.225);
+  &.is-turn {
+    z-index: 1;
+
+    img {
+      transform: scale(1.14);
+      background: #E9E5FF;
+    }
+
+    figcaption {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
   }
 
-  &:nth-of-type(4) {
-    height: 2.71rem;
-    width: 7.2rem;
-    right: 2.357rem;
-    top: calc(-2.308rem - 3.29rem + 13rem);
-    transform: scale(1.225);
-  }
+  // The drawing is shown at about half size on a phone.
+  @include responsive.media("<phone") {
+    width: 9rem;
+    height: 9rem;
 
+    figcaption {
+      padding: 0.9rem 1.8rem;
+      border-radius: 3rem;
+      font-size: 2.4rem;
+    }
 
-  &:nth-of-type(5) {
-    height: 5rem;
-    width: 5rem;
-    right: -0.843rem;
-    top: 18.231rem;
-    transform: scale(1.225);
+    &:nth-of-type(1) { left: -9rem; }
+    &:nth-of-type(2) { left: -1.5rem; top: 4rem; }
+    &:nth-of-type(4) { left: 34.5rem; top: 4rem; }
+    &:nth-of-type(5) { left: 42rem; }
   }
 }
-
 
 #card-black-3 {
   @include responsive.media ("<phone") {
@@ -152,7 +173,7 @@
 
   @include responsive.media("<phone") {
     position: absolute;
-    top: 17.2rem;
+    top: calc(17.2rem + var(--lift));
     left: 10.1rem;
     transform: rotate(90deg);
     width: 18.747rem;
@@ -181,7 +202,7 @@
     width: 14.846rem;
     height: 23.315rem;
     left: 11.564rem;
-    top: 17.5rem;
+    top: calc(17.5rem + var(--lift));
     z-index: -1;
     opacity: 1;
   }

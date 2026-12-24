@@ -1,0 +1,78 @@
+@use "../../utils/responsive";
+
+// On a phone the one travelling card stands in for the picture of it in each
+// section. Without the stage (less motion asked for) those pictures stay.
+@include responsive.media("<phone") {
+  .card__wrapper {
+    display: none;
+  }
+
+  #card {
+    left: 0;
+    top: 0;
+    width: 28rem;
+    height: 16.6835rem;
+    transform: none;
+    will-change: transform;
+  }
+
+  .is-phone-stage {
+    .card__wrapper {
+      display: block;
+      z-index: 4;
+      overflow: hidden;
+    }
+
+    .home__hero__cards figure:nth-of-type(2),
+    .home__mall__cards,
+    .home__super__cards,
+    .home__lock__illustration,
+    .home__footer__mainCard,
+    .home__still-card {
+      // Not visibility: every drawing of the card borrows its clip shape from
+      // the first one, and a hidden shape would clip all of them away.
+      opacity: 0 !important;
+      pointer-events: none;
+    }
+
+    .home__mall__illustration {
+      z-index: 5;
+    }
+
+    .home__download,
+    .home__hero__nav {
+      z-index: 6;
+    }
+  }
+
+  html:not(.is-phone-stage) .layer__mall img {
+    opacity: 1;
+  }
+}
+
+.home__download {
+  z-index: 6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home__still-card--chat {
+    @include responsive.media("<phone") {
+      display: block;
+      position: absolute;
+      left: 4.4rem;
+      top: calc(13.4rem + var(--lift));
+      width: 30.2rem;
+      height: 18rem;
+      transform: rotate(270deg);
+    }
+  }
+
+  .super__face,
+  .super__face img,
+  .super__face figcaption,
+  .download__button,
+  .download__text,
+  .download__arrow {
+    transition: none;
+  }
+}

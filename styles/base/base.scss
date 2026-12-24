@@ -25,8 +25,10 @@ body {
   -webkit-user-drag: none;
   background: #FFFFFF;
 
+  // The travelling card is fixed to the screen, so nothing here may hold it.
   @include responsive.media("<phone") {
-    contain: paint;
+    overflow-x: hidden;
+    overflow-x: clip;
   }
 }
 
@@ -62,28 +64,36 @@ div,
   -webkit-tap-highlight-color: transparent;
 }
 
-canvas {
-  @extend %full;
-  pointer-events: none;
-  z-index: 4;
-  transition: opacity 1s variables.$ease-out-expo;
-  display: none !important;
+// Phone: the page settles on one section at a time, as it does on a laptop.
+html.is-phone-stage {
+  scroll-snap-type: y mandatory;
 
-  @include responsive.media("<phone") {
-    z-index: 3;
+  [data-section] {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
   }
-}
 
-[data-reveal] {
-  opacity: 0;
+  [data-section="footer"] {
+    scroll-snap-align: end;
+  }
+
+  &.is-typing {
+    scroll-snap-type: none;
+  }
 }
 
 section {
   height: 102.8rem;
   --height: 100rem;
 
+  // One section fills a phone's screen, whatever its shape. A tall screen
+  // moves the picture and words down a little (--lift) to stay balanced.
   @include responsive.media("<phone") {
-    height: 84.4rem;
+    --lift: 0rem;
+    --lift: max(0rem, (100svh - 66rem) * 0.3);
+    height: auto;
+    min-height: 66rem;
+    min-height: max(66rem, 100svh);
   }
 }
 

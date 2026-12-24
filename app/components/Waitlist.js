@@ -33,7 +33,7 @@ export default class Waitlist extends Component {
             "Content-Type": "application/json",
             Accept: "application/json",
           },
-          body: JSON.stringify({ email }),
+          body: JSON.stringify({ email, ...(this.element.dataset.phone && { phone: this.element.dataset.phone }) }),
         })
 
         if (!response.ok) throw new Error()

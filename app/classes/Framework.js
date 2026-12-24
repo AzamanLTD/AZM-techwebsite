@@ -1,8 +1,6 @@
 import Router from "classes/Router"
 import Preloader from "components/Preloader"
-import Cards from "components/Cards"
-import DropDown from "components/Drop"
-import Carousel from "components/Carousel"
+import Download from "components/Download"
 import Lock from "components/Lock"
 import Footer from "components/Footer"
 import Waitlist from "components/Waitlist"
@@ -10,9 +8,7 @@ import Waitlist from "components/Waitlist"
 export default class Framework {
   constructor() {
     this.reCalculate({ scroll: {} })
-    this.createCards()
-    this.createDropDown()
-    this.createCarousel()
+    this.createDownload()
     this.createLock()
     this.createFooter()
     this.createWaitlist()
@@ -61,16 +57,8 @@ export default class Framework {
     this.onNavigate({ event: params, push: false })
   }
 
-  createCards() {
-    this.cards = new Cards()
-  }
-  createDropDown() {
-    this.dropdown = new DropDown()
-  }
-
-  createCarousel() {
-    if (!document.querySelector(".home__card__nav")) return
-    this.carousel = new Carousel()
+  createDownload() {
+    this.download = new Download()
   }
 
   createLock() {
@@ -100,12 +88,10 @@ export default class Framework {
     this.page?.reCalculate && this.page.reCalculate({ scroll: {} })
     this.router?.reCalculate && this.router.reCalculate({ scroll: {} })
     this.navigation?.reCalculate && this.navigation.reCalculate({ scroll: {} })
-    this.carousel?.reCalculate && this.carousel.reCalculate({ scroll: {} })
-    this.lock?.reCalculate && this.lock.reCalculate({ scroll: {} })
   }
 
   addEventListeners() {
     window.addEventListener("resize", this.onResize.bind(this))
-    window.addEventListener("popstate", this.onBack.bind(this))
+    
   }
 }

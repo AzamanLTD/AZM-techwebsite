@@ -78,7 +78,7 @@ const text = (value, max) => {
   return clean.length > max ? `${clean.slice(0, max - 1).trimEnd()}…` : clean;
 };
 
-const webImage = (value) => {
+const webUrl = (value) => {
   try {
     const url = new URL(value);
     return url.protocol === "https:" ? url.href : null;
@@ -106,8 +106,8 @@ function createLinks({ env = process.env, fetchJson = readJson(env) } = {}) {
       location: null,
       index: false,
       androidApp: ANDROID_APP,
-      playUrl: webImage(env.PLAY_STORE_URL),
-      appStoreUrl: webImage(env.APP_STORE_URL),
+      playUrl: webUrl(env.PLAY_STORE_URL),
+      appStoreUrl: webUrl(env.APP_STORE_URL),
       shareUrl: SITE,
       ...view,
     });
@@ -170,8 +170,8 @@ function createLinks({ env = process.env, fetchJson = readJson(env) } = {}) {
     const kind = KINDS[business.category] || null;
     const base = {
       kind,
-      image: webImage(business.coverPhotoUrl) || webImage(business.logoUrl),
-      logo: webImage(business.logoUrl),
+      image: webUrl(business.coverPhotoUrl) || webUrl(business.logoUrl),
+      logo: webUrl(business.logoUrl),
       location: path,
       shareUrl: SITE + path,
       index: !wanted,
@@ -184,7 +184,7 @@ function createLinks({ env = process.env, fetchJson = readJson(env) } = {}) {
         title: text(product.name, 90),
         text: text(product.description, 180) || `From ${name} on Azaman.`,
         facts: [price, product.soldOut === true ? "Sold out" : null, name].filter(Boolean),
-        image: webImage(product.imageUrls?.[0]) || base.image,
+        image: webUrl(product.imageUrls?.[0]) || base.image,
       });
     }
     return send(res, {
@@ -263,4 +263,4 @@ function readJson(env) {
   };
 }
 
-module.exports = { createLinks };
+module.exports = { createLinks, webUrl };

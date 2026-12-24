@@ -5,9 +5,8 @@ class App extends Framework {
   constructor() {
     super();
     requestAnimationFrame(this.update.bind(this));
-    window.onunload = () => {
-      scrollTo(0, 0);
-    };
+    // The journey starts at the top, also after a refresh.
+    history.scrollRestoration = "manual";
   }
 
   createPages() {

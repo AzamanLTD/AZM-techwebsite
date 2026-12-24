@@ -1,0 +1,27 @@
+//- The card stands up like a phone and a conversation arrives around it.
+.chat__stage(aria-hidden="true")
+  .chat__row.chat__row--1
+    img.chat__face(src="images/app/woman1.webp" alt="" decoding="async")
+    p.chat__bubble Who is hungry?
+  .chat__row.chat__row--2.is-mine
+    p.chat__bubble Me! Waakye for two
+      img.chat__heart(src="images/app/heart.webp" alt="" decoding="async")
+  .chat__row.chat__row--3
+    img.chat__face(src="images/app/man1.webp" alt="" decoding="async")
+    .chat__bubble.chat__bubble--order
+      img(src="images/app/rice.webp" alt="" decoding="async")
+      p Waakye, large
+        small Order from the chat
+  .chat__row.chat__row--4.is-mine
+    .chat__bubble.chat__bubble--voice
+      <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M8 5.6v12.8c0 .8.9 1.3 1.6.8l9.6-6.4a1 1 0 0 0 0-1.6L9.6 4.8C8.900 4.300 8 4.800 8 5.600Z"/></svg>
+      .chat__wave
+        each h in [30, 55, 80, 45, 95, 60, 35, 75, 100, 50, 70, 40, 60, 30]
+          i(style=`--h:${h}%`)
+      small 0:07
+  .chat__row.chat__row--5
+    img.chat__face(src="images/app/woman2.webp" alt="" decoding="async")
+    .chat__bubble.chat__bubble--typing
+      i
+      i
+      i

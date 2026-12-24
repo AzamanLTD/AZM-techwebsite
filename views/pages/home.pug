@@ -1,4 +1,6 @@
-extends ../base.pug 
+extends ../base.pug
+
+include ../partials/download
 
 block variables
   - var template = "home"
@@ -7,7 +9,7 @@ block variables
 
 block content 
   main.home#smooth-content
-    section.home__hero
+    section.home__hero(data-section="hero")
       .home__hero__wrapper
         .home__hero__cards
           figure
@@ -17,57 +19,67 @@ block content
           figure
             img(src="images/azagreen.png" alt="")
 
-
         .home__text 
-          //- p.home__text__pre neobanking
           h1.home__text__heading Azaman
           p.home__text__body A new way to send and save money.
 
-        //- .home__download 
-        //-   include ../partials/store
-
         .home__waitlist
           include ../partials/waitlist
+      .card-slot.card-slot--hero
 
-    section.home__mall
+    section.home__mall(data-section="mall")
       h2.home__mall__heading(data-feature) Trusted shops nearby.
-      p.home__mall__body Discover local businesses on the map and order without the runaround.
+      p.home__mall__body Eat, shop, stay, ride and fuel up. Find places on the map and order without the runaround.
       .home__mall__illustration
         include ../partials/mall
       .home__mall__cards.variants
         include ../partials/unlockedCard.html
+      .card-slot.card-slot--mall
 
-    section.home__super 
-      h2.home__super__heading(data-feature) Pick your own rate.
-      p.home__super__body Negotiate with real vendors and keep your Susu group in sync.
+    section.home__chat(data-section="chat")
+      h2.home__chat__heading(data-feature) One chat for everyone.
+      p.home__chat__body Friends, groups, shops and drivers together, with voice notes, calls and stories.
+      .home__still-card.home__still-card--chat
+        img(src="images/aza.png" alt="" loading="lazy" decoding="async")
+      include ../partials/chat
+      .card-slot.card-slot--chat
+
+    section.home__split(data-section="split")
+      h2.home__split__heading(data-feature) Scan the table. Split the bill.
+      p.home__split__body Order from your seat, then let everyone pay their own share.
+      include ../partials/split
+      .card-slot.card-slot--split
+
+    section.home__super(data-section="super")
+      h2.home__super__heading(data-feature) Save with your people.
+      p.home__super__body Run your Susu group together and always see whose turn it is.
       .home__super__illustration
         include ../partials/super
       .home__super__cards.variants
         include ../partials/unlockedCard.html
       figure.home__super__bg
         img(src="images/cape-bg.webp" alt="" loading="lazy" decoding="async")
+      .card-slot.card-slot--super
 
-    section.home__lock 
+    section.home__lock(data-section="lock")
       h2.home__lock__heading(data-feature) Lock your savings.
       p.home__lock__body Set money aside for real goals and only break it when it's worth the cost.
-      button.home__lock__button Lock Card
-      canvas#rive
+      button.home__lock__button(type="button" aria-pressed="false") Lock Card
       .home__lock__illustration
         .home__lock__cards
           include ../partials/unlockedCard.html
         .home__locked__cards
           include ../partials/lockedCard.html
-
-
+      .card-slot.card-slot--lock
 
     aside.marker4
     aside.marker5
 
-    section.home__footer(style="height: 0.1rem; padding-top:unset")
+    section.home__footer(data-section="footer" style="height: 0.1rem; padding-top:unset")
       h2.home__footer__heading Get paid safely.
       p.home__footer__lead Chat on every order and pay only when you're both happy.
       .home__download 
-        include ../partials/store
+        +download("footer")
       figure.home__footer__mockup
         img(src="images/mockup.webp" alt="" loading="lazy" decoding="async")
         .home__footer__time #{`${new Date().toLocaleString("en-US", {hour: "numeric", minute: "numeric", hour12: false})}`}
@@ -76,6 +88,7 @@ block content
           .home__footer__card
         .home__footer__mainCard.variants
           include ../partials/unlockedCard.html
+        .card-slot.card-slot--footer
       .home__footer__foot 
         .home__footer__left
           a.home__footer__text.home__footer__share(href=privacyPolicyHref rel='noreferrer noopener') Privacy Policy
@@ -93,15 +106,3 @@ block content
     nav
     nav
     nav
-
-
-
-
-
-
-
-
-
-
-
-
