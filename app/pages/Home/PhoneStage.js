@@ -39,6 +39,9 @@ export default class PhoneStage {
     this.height = this.width / CARD_RATIO
     this.limit = document.documentElement.scrollHeight - innerHeight
     this.stops = this.sections.map(({ element }) => Math.min(element.offsetTop, this.limit))
+    // The last section settles at the bottom of the page, also when it is
+    // taller than the screen.
+    this.stops[this.stops.length - 1] = this.limit
     this.poses = this.slots.map((slot, i) => {
       const box = slot.getBoundingClientRect()
       return {

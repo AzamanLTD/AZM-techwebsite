@@ -4,15 +4,25 @@
   position: absolute;
   top: 0;
   pointer-events: none;
+  // The awning and the cape find their sections once the page has loaded.
+  visibility: hidden;
   --topB: #E4483A;
   --topW: #FBEEE5;
   --bottomW: #DCCABE;
 
   @include responsive.media("<phone") {
     --lift: 0rem;
-    --lift: max(0rem, (100svh - 66rem) * 0.3);
+
+    @supports (height: 100svh) {
+      --lift: max(0rem, (100svh - 66rem) * 0.3);
+    }
+
     z-index: 5;
   }
+}
+
+.is-ready .layer {
+  visibility: visible;
 }
 
 .layer__mall {
@@ -24,19 +34,32 @@
 
   @include responsive.media("<phone") {
     left: -5.93rem;
+    width: 78rem;
     top: calc(var(--mallTop, 0px) + 3.9rem + var(--lift));
     transform: scale(0.525);
     transform-origin: 0 0;
   }
 
-  img {
+  &__tile {
     position: absolute;
     top: 0;
     opacity: 0;
-    padding: 2rem;
     border-radius: 3.6rem;
     background: #F5F5F5;
-    object-fit: contain;
+    backface-visibility: hidden;
+
+    // Every picture a tile will show is already in it, one on top of another.
+    img {
+      position: absolute;
+      inset: 0;
+      padding: 2rem;
+      object-fit: contain;
+      visibility: hidden;
+
+      &.is-shown {
+        visibility: inherit;
+      }
+    }
 
     &:nth-of-type(1) {
       width: 13.581rem;

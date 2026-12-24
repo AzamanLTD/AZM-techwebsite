@@ -1,5 +1,5 @@
 //- What a shared Azaman link shows in a browser and in a chat preview.
-- const preview = image || "https://azaman.me/og_image.png"
+- const preview = image || "https://azaman.tech/og_image.png"
 doctype html
 html(lang="en")
   head
@@ -71,7 +71,7 @@ html(lang="en")
         else
           p.note Azaman is with its first testers and is coming to Google Play and the App Store. If you have the app, the button opens it.
       else
-        a.go(href="/") Go to azaman.me
+        a.go(href="/") Go to azaman.tech
     footer
       a(href="/privacy") Privacy
       |  · 
@@ -81,6 +81,6 @@ html(lang="en")
         var a = document.getElementById("open");
         if (!a || !/Android/i.test(navigator.userAgent)) return;
         var d = a.dataset;
-        a.href = "intent://azaman.me" + d.location + "#Intent;scheme=https;package=" + d.app +
+        a.href = "intent://azaman.tech" + d.location + "#Intent;scheme=https;package=" + d.app +
           (d.store ? ";S.browser_fallback_url=" + encodeURIComponent(d.store) : "") + ";end";
       })();

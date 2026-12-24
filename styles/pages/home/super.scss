@@ -69,8 +69,11 @@
   height: 59rem;
   width: 42.257rem;
 
-  path {
-    filter: url(#warp-filter-0);
+  // Bending the drawing in the wind is too much work for a phone; it sways there.
+  .super__cloth {
+    @include responsive.media(">=phone") {
+      filter: url(#warp-filter-0);
+    }
   }
 
   rect {

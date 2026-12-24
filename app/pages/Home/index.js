@@ -26,8 +26,8 @@ export default class Home extends Page {
       name: element.dataset.section,
       element,
     }))
-    document.documentElement.style.overflow = "visible"
     this.placeLayers()
+    document.documentElement.classList.add("is-ready")
 
     const loops = this.still ? {} : { mall: switchMall(), cape: capeFlap(this.phone), susu: susuTurns() }
     if (this.still) document.querySelector(".super__face")?.classList.add("is-turn")

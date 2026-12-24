@@ -49,7 +49,7 @@ test("a store link shows the store, and only its public side", async () => {
   assert.equal(r.status, 200);
   assert.match(r.body, /property="og:title" content="Ama's &quot;Kitchen&quot; &lt;b&gt;"/);
   assert.match(r.body, /property="og:image" content="https:\/\/img\.test\/cover\.jpg"/);
-  assert.match(r.body, /property="og:url" content="https:\/\/azaman\.me\/business\/BIZ-1"/);
+  assert.match(r.body, /property="og:url" content="https:\/\/azaman\.tech\/business\/BIZ-1"/);
   assert.match(r.body, /href="azaman:\/\/business\/BIZ-1"/);
   assert.doesNotMatch(r.body, /private@example\.com|http:\/\/img\.test|noindex/);
 });

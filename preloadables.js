@@ -1,9 +1,9 @@
 const preloadables = {}
 preloadables.critical = [
   "images/azaman.webp",
-  "images/blue.png",
-  "images/aza.png",
-  "images/azagreen.png",
+  "images/blue.webp",
+  "images/aza.webp",
+  "images/azagreen.webp",
 ]
 preloadables.deferred = [
   "images/cape-bg.webp",

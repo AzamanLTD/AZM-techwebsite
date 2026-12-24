@@ -1,5 +1,5 @@
 block variables 
-- const siteUrl = "https://www.azaman.me/"
+- const siteUrl = "https://azaman.tech/"
 - const title = "Azaman"
 - const description = "A new way to send and save money, made for Ghana and Africa."
 - const image = siteUrl + "og_image.png"
@@ -52,8 +52,9 @@ html(lang="en")
     meta(name="twitter:image" content=image)
     meta(name="twitter:image:alt" content=imageAlt)
 
-    link(href="https://fonts.cdnfonts.com/css/sf-pro-display" rel="stylesheet" defer)                
-    link(href="/type.css" rel="stylesheet")
+    each font in ["nohemi-black", "aeonik-regular", "aeonik-medium"]
+      link(rel="preload" href=`/fonts/${font}.woff2` as="font" type="font/woff2" crossorigin)
+    link(href=asset("type.css") rel="stylesheet")
 
   body
     style
@@ -80,10 +81,9 @@ html(lang="en")
     .layer 
       .layer__mall
         p.layer__mall__sign Eat
-        img(src="images/app/hamburger.webp" alt="" decoding="async")
-        img(src="images/app/cup.webp" alt="" decoding="async")
-        img(src="images/app/rice.webp" alt="" decoding="async")
-        img(src="images/app/chicken.webp" alt="" decoding="async")
+        each picture in ["hamburger", "cup", "rice", "chicken"]
+          .layer__mall__tile
+            img.is-shown(src=`images/app/${picture}.webp` alt="" decoding="async")
         include ./partials/roof.svg
 
       .layer__super 
@@ -91,4 +91,4 @@ html(lang="en")
 
     script.
       window.preloadables = !{JSON.stringify(preloadables).replace(/<\//g, "<\\/")}
-    script(src="main.js") 
+    script(src=asset("main.js")) 
