@@ -22,6 +22,13 @@ html {
 
   @include responsive.media("<phone") {
     font-size: calc(100vw / 390 * 10);
+
+    // A section is 66rem tall. On a short screen (a small phone, or a browser
+    // with thick bars) everything gets a little smaller so that a whole section
+    // still fits when the page comes to rest on it.
+    @supports (height: 100svh) {
+      font-size: max(8px, min(100vw / 39, 100svh / 66.1));
+    }
   }
 }
 
@@ -69,24 +76,6 @@ a,
 div,
 * {
   -webkit-tap-highlight-color: transparent;
-}
-
-// Phone: the page settles on one section at a time, as it does on a laptop.
-html.is-phone-stage {
-  scroll-snap-type: y mandatory;
-
-  [data-section] {
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
-  }
-
-  [data-section="footer"] {
-    scroll-snap-align: end;
-  }
-
-  &.is-typing {
-    scroll-snap-type: none;
-  }
 }
 
 section {

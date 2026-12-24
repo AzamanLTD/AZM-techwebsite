@@ -75,6 +75,13 @@ test("a finger can move the page up and down, and nothing moves it sideways", ()
   assert.match(css, /overflow-x:clip/);
 });
 
+test("on a phone a whole section always fits the screen, and nothing else moves the page", () => {
+  const css = fs.readFileSync(path.join(__dirname, "../public/main.css"), "utf8");
+  assert.match(css, /font-size:max\(8px,min\([^;}]*svh/);
+  // The page glides by itself (PhoneStage.js); the browser's snapping would fight it.
+  assert.doesNotMatch(css, /scroll-snap/);
+});
+
 test("the awning and the cape wait until the page has placed them", () => {
   const css = fs.readFileSync(path.join(__dirname, "../public/main.css"), "utf8");
   assert.match(css, /\.layer\{[^}]*visibility:hidden/);
