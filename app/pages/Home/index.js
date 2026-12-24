@@ -1,118 +1,89 @@
-import LongPage from "classes/LongPage"
+import Page from "classes/Page"
 import gsap from "gsap/dist/gsap"
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger"
 import { ScrollToPlugin } from "gsap/dist/ScrollToPlugin"
 import { Observer } from "gsap/dist/Observer"
-import * as cardScroll from "animations/@cardscroll"
-import animations from "animations/@sections"
+import createSections from "animations/@sections"
 import switchMall from "animations/@switchmall"
-import { capeFlap } from "animations/@microinteractions"
+import { capeFlap, susuTurns } from "animations/@microinteractions"
+import { isPhone, still } from "utils/motion"
+import LaptopStage from "./LaptopStage"
+import PhoneStage from "./PhoneStage"
 
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, Observer)
 
-export default class Home extends LongPage {
+export default class Home extends Page {
   constructor() {
-    super({
-      element: ".home",
-      id: "home",
-      elements: { html: "html", marker4: ".marker4", cardSelect: ".home__card" },
-    })
+    super({ element: ".home", id: "home", elements: {} })
   }
 
   /** Life Cycle */
   create() {
     super.create()
+    this.phone = isPhone()
+    this.still = still()
+    this.sections = [...document.querySelectorAll("[data-section]")].map((element) => ({
+      name: element.dataset.section,
+      element,
+    }))
+    document.documentElement.style.overflow = "visible"
+    this.placeLayers()
 
-    this.currentIndex = 0
-    let animating
-    this.animation = animations[this.currentIndex]
-    this.scrollable = false
-
-    const snapPoints = [0, 1380, 2470, 3800, 6499 - 184 - (innerHeight / innerWidth) * 1512]
-
-    function gotoSection(index, direction) {
-      if (!this.scrollable) {
-        document.querySelector("html").style.overflow = "unset"
-        this.scrollable = true
-      }
-      if (!window.preloaded) return
-      window.flap?.pause()
-      window.switch?.pause()
-      this.animation.reverse()
-      Drop.dropped = false
-      this.currentIndex = gsap.utils.clamp(0, 4, index)
-      animating = true
-      let fromTop = direction === -1,
-        dFactor = fromTop ? -1 : 1,
-        tl = gsap.timeline({
-          defaults: { duration: 1.25, ease: "power1.inOut" },
-          onComplete: () => {
-            gsap.delayedCall(0.5, () => {
-              animating = false
-            })
-          },
-        })
-      if (this.currentIndex >= 0) {
-        tl.to(window, {
-          scrollTo: {
-            y: (snapPoints[this.currentIndex] * innerWidth) / 1512,
-            autoKill: false,
-            ease: "Power4.easeInOut",
-            duration: 2,
-          },
-        })
-        tl.fromTo("#card", { ...cardScroll.pre[this.currentIndex] }, { ...cardScroll.points[this.currentIndex] }, 0)
-        this.animation = animations[this.currentIndex]
-        this.animation.restart()
-      }
+    const loops = this.still ? {} : { mall: switchMall(), cape: capeFlap(this.phone), susu: susuTurns() }
+    if (this.still) document.querySelector(".super__face")?.classList.add("is-turn")
+    const onLeave = () => {
+      Object.values(loops).forEach((loop) => loop.pause())
     }
 
-    this.observer = ScrollTrigger.observe({
-      target: window,
-      type: "wheel,touch,pointer",
-      wheelSpeed: -1,
-      onDown: () => !animating && gotoSection.call(this, this.currentIndex - 1, -1),
-      onUp: () => !animating && gotoSection.call(this, this.currentIndex + 1, 1),
-      tolerance: 10,
-      preventDefault: true,
-    })
+    // On a phone the page without motion is an ordinary page: every section
+    // keeps its own picture of the card and nothing is hidden.
+    if (!(this.phone && this.still)) {
+      const animations = createSections({ phone: this.phone, loops })
+      const Stage = this.phone ? PhoneStage : LaptopStage
+      this.stage = new Stage({ sections: this.sections, animations, onLeave, still: this.still })
+    }
 
-    this.reCalculate({ scroll: {} })
-
-    window.flap = capeFlap()
-    window.flap.pause()
-
-    window.switch = switchMall()
+    this.watchChat()
+    window.addEventListener("azaman:waitlist", (event) => this.toWaitlist(event.detail))
+    document.fonts?.ready.then(() => this.reCalculate())
   }
-  addEventListeners() {
-    window.addEventListener("keydown", (e) => {
-      if (e.code === "ArrowUp" || e.code === "Numpad8") {
-        e.preventDefault()
-      } else if (e.code === "ArrowDown" || e.code === "Numpad2") {
-        e.preventDefault()
-      }
-    })
+
+  // Shop awning and cape lie over the card, so they live outside their
+  // sections. This keeps them above the right one.
+  placeLayers() {
+    const layer = document.querySelector(".layer")
+    this.sections.forEach(({ name, element }) => layer.style.setProperty(`--${name}Top`, `${element.offsetTop}px`))
   }
+
+  // Dots and sound waves only move while someone can see them.
+  watchChat() {
+    const chat = document.querySelector(".chat__stage")
+    if (!chat || this.still) return
+    new IntersectionObserver(([entry]) => chat.classList.toggle("is-on", entry.isIntersecting), { threshold: 0.3 }).observe(chat)
+  }
+
+  async toWaitlist(store) {
+    const input = document.querySelector(".home__waitlist__input")
+    if (!input) return
+    if (this.stage) await this.stage.goto(0)
+    else scrollTo(0, 0)
+    input.form.dataset.phone = store === "ios" ? "iOS" : "Android"
+    input.placeholder = store === "ios" ? "Email me when iOS is ready" : "Email me when Android is ready"
+    input.focus({ preventScroll: true })
+  }
+
+  update() {
+    this.stage?.update?.()
+  }
+
   reCalculate() {
-    super.reCalculate({ scroll: {} })
-    this.observer?.enable()
-    if (this.isMobile) {
-      this.observer?.disable()
-      window.flip?.scrollTrigger?.kill()
-      if (!this.scrollable) {
-        document.querySelector("html").style.overflow = "unset"
-        this.scrollable = true
-      }
+    // The two layouts are two different stages; turning a tablet starts over.
+    if (this.phone !== undefined && this.phone !== isPhone()) {
+      location.reload()
+      return
     }
-    this.currentIndex = 0
-    if (this.isMobile) return
-    gsap.set(window, {
-      scrollTo: {
-        y: 0,
-        autoKill: false,
-        ease: "Power4.easeInOut",
-        duration: 2,
-      },
-    })
+    if (!this.sections) return
+    this.placeLayers()
+    this.stage?.resize()
   }
 }

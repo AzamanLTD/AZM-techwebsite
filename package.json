@@ -13,14 +13,12 @@
   },
   "author": "Goodness Urama",
   "dependencies": {
-    "@rive-app/canvas": "^1.1.5",
     "compression": "^1.7.4",
     "concurrently": "^7.4.0",
     "express": "^4.18.1",
     "gsap": "^3.11.5",
     "pug": "^3.0.2",
-    "split-type": "^0.3.3",
-    "three": "^0.145.0"
+    "split-type": "^0.3.3"
   },
   "devDependencies": {
     "@babel/core": "^7.19.1",

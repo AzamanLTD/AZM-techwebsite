@@ -6,10 +6,6 @@
   top: 0;
   width: 100%;
   pointer-events: none;
-
-  @include responsive.media("<phone") {
-    display: none;
-  }
 }
 
 #card {
@@ -32,18 +28,5 @@
     top: 0;
     opacity: 0;
 
-  }
-
-  @include responsive.media("<phone") {
-    top: 298rem !important;
-    width: 19.775rem !important;
-    height: 11.673rem !important;
-    left: 9.219rem !important;
-    border-radius: 9.82235px !important;
-    transform: rotate(55deg) !important;
-
-    .card__lock svg {
-      opacity: 0 !important;
-    }
   }
 }

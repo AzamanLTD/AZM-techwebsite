@@ -2,7 +2,7 @@ const express = require("express");
 const compression = require("compression")
 const path = require("path");
 const preloadables = require("./preloadables");
-const { createLinks } = require("./links");
+const { createLinks, webUrl } = require("./links");
 const app = express();
 const port = process.env.port || 3000;
 
@@ -14,6 +14,10 @@ app.set("view engine", "pug");
 app.get("/", (req, res) => {
   res.render("pages/home", {
     preloadables,
+    storeUrls: {
+      ios: webUrl(process.env.APP_STORE_URL),
+      android: webUrl(process.env.PLAY_STORE_URL),
+    },
   });
 });
 

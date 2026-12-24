@@ -15,7 +15,9 @@
 @use "partials/preloader/preloader";
 
 @use "pages/home/hero";
+@use "pages/home/download";
 @use "pages/home/mall";
+@use "pages/home/feature";
 @use "pages/home/super";
 @use "pages/home/lock";
 @use "pages/home/card";
@@ -24,3 +26,4 @@
 @use "pages/home/nav";
 @use "pages/home/layer";
 @use "pages/legal/legal";
+@use "pages/home/stage";

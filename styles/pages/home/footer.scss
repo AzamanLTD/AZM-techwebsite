@@ -18,10 +18,8 @@
 
   @include responsive.media("<phone") {
     height: auto !important;
-    min-height: unset;
     justify-content: flex-start;
-    padding-top: 4rem !important;
-    margin-top: 2rem;
+    padding-top: 6rem !important;
 
     .home__download {
       padding-top: 3rem;
@@ -81,8 +79,10 @@
 
   @include responsive.media("<phone") {
     width: 31.168rem;
-    height: 34.2rem;
-    padding-top: 8.152rem;
+    flex: none;
+    height: 34.4rem;
+    padding-top: 4rem;
+    margin: auto auto 0;
   }
 }
 
@@ -251,7 +251,7 @@ a.home__footer__text {
   filter: drop-shadow(0rem 0rem 0.6rem #22222233);
 
   @include responsive.media("<phone") {
-    top: 11.35rem;
+    top: 7.2rem;
     left: 4.95rem;
     font-size: 1.25rem;
   }
@@ -268,7 +268,7 @@ a.home__footer__text {
   @include responsive.media ("<phone") {
     width: 27.8rem;
     height: 12.7rem;
-    top: 17rem;
+    top: 12.85rem;
     left: 1.7rem;
   }
 }
@@ -303,7 +303,7 @@ a.home__footer__text {
 
   @include responsive.media("<phone") {
     position: absolute;
-    top: 17.1rem;
+    top: 12.95rem;
     left: -0.2rem;
     height: 12.75rem;
     width: 31.661rem;

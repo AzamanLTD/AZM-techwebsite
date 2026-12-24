@@ -1,171 +1,25 @@
 import gsap from "gsap/dist/gsap"
+import { still } from "utils/motion"
 
 gsap.config({ force3d: true })
 
-export function show(card, cards, images, cardsMobile, imagesMobile) {
-  gsap
+// The bars slide apart, the lock changes behind them, and they close again.
+function bars(change) {
+  if (still()) return change(gsap.timeline())
+  const timeline = gsap
     .timeline()
-    .to(
-      ".pad-1, .pad-3",
-      {
-        yPercent: -65,
-        duration: 0.6,
-      },
-      0
-    )
-    .to(
-      ".pad-2",
-      {
-        yPercent: 55,
-        duration: 0.6,
-      },
-      0
-    )
-    .to([images[card - 1], imagesMobile[card - 1]], { opacity: 1, duration: 0.2, delay: 0.5 }, "<")
-    .to(
-      ".pad-1, .pad-3",
-      {
-        yPercent: 0,
-        duration: 0.6,
-        delay: 0.1,
-      },
-      "<"
-    )
-    .to(
-      ".pad-2",
-      {
-        yPercent: 0,
-        duration: 0.6,
-        delay: 0.1,
-      },
-      "<"
-    )
+    .to(".pad-1, .pad-3", { yPercent: -65, duration: 0.6 }, 0)
+    .to(".pad-2", { yPercent: 55, duration: 0.6 }, 0)
+  change(timeline)
+  return timeline
+    .to(".pad-1, .pad-3", { yPercent: 0, duration: 0.6, delay: 0.1 }, "<")
+    .to(".pad-2", { yPercent: 0, duration: 0.6, delay: 0.1 }, "<")
 }
 
-export function hide(card, cards, images, cardsMobile, imagesMobile) {
-  gsap
-    .timeline()
-    .to(
-      ".pad-1, .pad-3",
-      {
-        yPercent: -65,
-        duration: 0.6,
-      },
-      0
-    )
-    .to(
-      ".pad-2",
-      {
-        yPercent: 55,
-        duration: 0.6,
-      },
-      0
-    )
-    .to([images, imagesMobile], { opacity: 0, duration: 0.2, delay: 0.5 }, "<")
-    .to(
-      ".pad-1, .pad-3",
-      {
-        yPercent: 0,
-        duration: 0.6,
-        delay: 0.1,
-      },
-      "<"
-    )
-    .to(
-      ".pad-2",
-      {
-        yPercent: 0,
-        duration: 0.6,
-        delay: 0.1,
-      },
-      "<"
-    )
+export function show(images) {
+  return bars((timeline) => timeline.to(images, { opacity: 1, duration: 0.2, delay: 0.5 }, "<"))
 }
 
-export function showMobile(card, cards, images, cardsMobile, imagesMobile) {
-  lockCard.value = true
-  gsap
-    .timeline()
-    .to(
-      ".pad-1, .pad-3",
-      {
-        yPercent: -50,
-        xPercent: -50,
-        duration: 0.6,
-      },
-      0
-    )
-    .to(
-      ".pad-2",
-      {
-        yPercent: 50,
-        xPercent: 50,
-        duration: 0.6,
-      },
-      0
-    )
-    .to(
-      ".pad-1, .pad-3",
-      {
-        yPercent: 0,
-        xPercent: 0,
-        duration: 0.6,
-        delay: 0.1,
-      },
-      "<"
-    )
-    .to(
-      ".pad-2",
-      {
-        yPercent: 0,
-        xPercent: 0,
-        duration: 0.6,
-        delay: 0.1,
-      },
-      "<"
-    )
-}
-
-export function hideMobile(card, cards, images, cardsMobile, imagesMobile) {
-  lockCard.value = false
-  gsap
-    .timeline()
-    .to(
-      ".pad-1, .pad-3",
-      {
-        yPercent: -50,
-        xPercent: -50,
-        duration: 0.6,
-      },
-      0
-    )
-    .to(
-      ".pad-2",
-      {
-        yPercent: 50,
-        xPercent: 50,
-        duration: 0.6,
-      },
-      0
-    )
-    .to(
-      ".pad-1, .pad-3",
-      {
-        yPercent: 0,
-        xPercent: 0,
-        duration: 0.6,
-        delay: 0.1,
-      },
-      "<"
-    )
-    .to(
-      ".pad-2",
-      {
-        yPercent: 0,
-        xPercent: 0,
-        duration: 0.6,
-        delay: 0.1,
-      },
-      "<"
-    )
+export function hide(images) {
+  return bars((timeline) => timeline.to(images, { opacity: 0, duration: 0.2, delay: 0.5 }, "<"))
 }

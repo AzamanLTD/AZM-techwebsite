@@ -6,7 +6,8 @@
   height: 98.2rem;
 
   @include responsive.media("<phone") {
-    padding-top: 8.9rem
+    padding-top: 8.9rem;
+    height: auto;
   }
 }
 
@@ -27,7 +28,7 @@
     width: 26.7rem;
     font-size: 4.5rem;
     margin-left: 4.2rem;
-    margin-top: calc(17.3rem + 17.3rem);
+    margin-top: calc(34.6rem + var(--lift));
   }
 }
 
@@ -88,7 +89,7 @@
 
   @include responsive.media("<phone") {
     opacity: 1.0;
-    top: 15rem;
+    top: calc(15rem + var(--lift));
     left: 4.4rem;
     pointer-events: none;
   }
@@ -131,98 +132,4 @@
 
 .pad-1 {
   transform: translateX(-2.9rem);
-}
-
-.home__lock__cards svg,
-.home__locked__cards svg {
-  @include responsive.media ("<phone") {
-
-    .pad-1,
-    .pad-2,
-    .pad-3 {
-      opacity: 0 !important;
-    }
-  }
-}
-
-.home__lock__cards img,
-.home__locked__cards img {
-  display: none;
-
-  @include responsive.media ("<phone") {
-    display: block;
-    transform: unset;
-    position: absolute;
-    height: 20rem;
-    width: 20rem;
-    transform: rotate(-35.95deg);
-    scale: 0.45;
-    transform-origin: 0% 0%;
-    top: 8.5rem;
-    left: -0.7rem;
-    object-position: top;
-    z-index: 4;
-  }
-}
-
-.home__locked__cards img {
-  @include responsive.media("<phone") {
-    opacity: 0;
-  }
-}
-
-#pad-1 {
-  height: 18.1rem;
-  width: 22.5rem;
-  top: 8.5rem;
-  left: -0.7rem;
-}
-
-#padl-1 {
-  height: 14.1rem;
-  width: 16.5rem;
-  top: 8.5rem;
-  left: -0.7rem;
-}
-
-#pad-2 {
-  height: 16.8rem;
-  width: 26.6rem;
-  top: 9.5rem;
-  left: 9.3rem;
-}
-
-#padl-2 {
-  height: 25.8rem;
-  width: 23.6rem;
-  top: 6.5rem;
-  left: 7.1rem;
-}
-
-#pad-3 {
-  height: 10.9rem;
-  width: 13.3rem;
-  top: -2.1rem;
-  left: 14.1rem;
-}
-
-#padl-3 {
-  height: 12.9rem;
-  width: 13.3rem;
-  top: -2.1rem;
-  left: 14.1rem;
-}
-
-#rive {
-  width: 48.618rem;
-  height: 24.54rem;
-  transform: rotate(-35.95deg);
-  animation: inherit;
-  position: absolute;
-  top: 9.8rem;
-  left: -6.7rem;
-
-  @include responsive.media("<phone") {
-    display: none !important;
-  }
 }

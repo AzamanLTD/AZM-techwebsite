@@ -1,0 +1,9 @@
+//- The card lands, comes apart into four equal shares, and each person's
+//- share is ticked off.
+.split__stage(aria-hidden="true" style="--card:url(/images/aza.png)")
+  each face, i in ["woman1", "man2", "woman3", "man1"]
+    .split__share(style=`--i:${i}`)
+      .split__person
+        img(src=`images/app/${face}.webp` alt="" decoding="async")
+        <svg class="split__tick" viewBox="0 0 24 24" fill="none"><path d="m6 12.500 4 4 8-9" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      .split__slice
