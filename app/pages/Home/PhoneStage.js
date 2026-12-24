@@ -1,13 +1,27 @@
 import gsap from "gsap/dist/gsap"
 
 const CARD_RATIO = 480 / 286
-const ease = gsap.parseEase("power2.inOut")
+const ease = gsap.parseEase("sine.inOut")
+// Seconds the page and the card take to reach the next section once the finger
+// lets go. The browser's own settling is much quicker and cannot be slowed.
+const GLIDE = 2
+// How firmly it is drawn there. The movement goes on at the finger's own speed
+// and eases into place, so nothing jumps when the finger leaves.
+const PULL = 3.2
+// Milliseconds the page must be still before it counts as having come to rest.
+const STILL = 140
+// Smaller movements of a finger are a tap.
+const TAP = 8
 
 /**
- * The phone's version of the laptop's journey. The page itself scrolls and
- * settles on one section at a time (scroll snapping, so it feels like any
- * other page on the phone), and the card flies from its place in one section
- * to its place in the next as the finger moves.
+ * The phone's version of the laptop's journey. The page follows the finger, and
+ * when it lets go the page glides to a section: the next one after a swipe, or
+ * back after a small nudge. One swipe moves one section. The card flies from
+ * its place in one section to its place in the next along with the page.
+ *
+ * The glide is ours, not the browser's scroll snapping: Safari drops its
+ * snapping when its bars slide away or when a section is taller than the
+ * screen, and the card then hangs between two places.
  */
 export default class PhoneStage {
   constructor({ sections, animations, onLeave }) {
@@ -19,14 +33,106 @@ export default class PhoneStage {
     this.card = document.querySelector("#card")
     this.slices = document.querySelector(".split__stage")
     this.sliced = false
+    this.finger = null
+    this.movedAt = 0
+    this.target = 0
     this.slots = sections.map(({ element }) => element.querySelector(".card-slot"))
 
     document.documentElement.classList.add("is-phone-stage")
     gsap.set(this.slices, { autoAlpha: 0 })
-    // A keyboard and a page that snaps fight each other.
+    addEventListener("touchstart", (event) => this.press(event), { passive: true })
+    addEventListener("touchmove", (event) => this.drag(event), { passive: false })
+    addEventListener("touchend", (event) => this.release(event), { passive: true })
+    addEventListener("touchcancel", (event) => this.release(event), { passive: true })
+    // A keyboard moves the page itself; it settles again when the keyboard goes.
     document.addEventListener("focusin", (event) => this.typing(event.target.matches("input")))
     document.addEventListener("focusout", () => this.typing(false))
     this.measure()
+  }
+
+  // Where the page may come to rest. The last section can be taller than the
+  // screen: then its end is one more place.
+  rests() {
+    const last = this.stops[this.stops.length - 1]
+    return this.limit - last > 24 ? [...this.stops, this.limit] : [...this.stops.slice(0, -1), this.limit]
+  }
+
+  // The place beside this.target in a direction, or this.target at either end.
+  beside(way) {
+    const rests = this.rests()
+    const at = rests.reduce((best, stop, i) => (Math.abs(stop - this.target) < Math.abs(rests[best] - this.target) ? i : best), 0)
+    return rests[gsap.utils.clamp(0, rests.length - 1, at + way)]
+  }
+
+  press(event) {
+    if (event.touches.length !== 1 || event.target.closest?.("input, .download__menu") || visualViewport?.scale > 1.01) {
+      this.finger = null
+      return
+    }
+    const { clientX: x, clientY: y } = event.touches[0]
+    this.glide?.kill()
+    this.finger = { x, y, from: scrollY, moving: false, trail: [{ y, at: event.timeStamp }] }
+  }
+
+  drag(event) {
+    const { finger } = this
+    if (!finger) return
+    if (event.touches.length !== 1) {
+      this.finger = null
+      return
+    }
+    const { clientX: x, clientY: y } = event.touches[0]
+    const down = y - finger.y
+    if (!finger.moving) {
+      if (Math.hypot(x - finger.x, down) < TAP) return
+      // Pulling down at the very top belongs to the browser (reload), and so
+      // does anything it is already scrolling.
+      if (!event.cancelable || (down > 0 && scrollY <= 0)) {
+        this.finger = null
+        return
+      }
+      finger.moving = true
+    }
+    event.preventDefault()
+    finger.trail = [...finger.trail.filter(({ at }) => event.timeStamp - at < 90), { y, at: event.timeStamp }]
+    scrollTo(0, gsap.utils.clamp(this.beside(-1), this.beside(1), finger.from - down))
+  }
+
+  release(event) {
+    const { finger } = this
+    this.finger = null
+    if (!finger) return
+    if (!finger.moving) {
+      // A tap while the page was gliding: let it finish.
+      if (Math.abs(scrollY - this.target) > 2) this.glideTo(this.target)
+      return
+    }
+    const { clientY: y } = event.changedTouches[0]
+    const [first] = finger.trail
+    const speed = (first.y - y) / Math.max(16, event.timeStamp - first.at)
+    const moved = finger.y - y
+    const flick = Math.abs(speed) > 0.25 && Math.sign(speed) === Math.sign(moved)
+    this.glideTo(flick || Math.abs(moved) > innerHeight * 0.16 ? this.beside(Math.sign(moved)) : this.target, speed * 1000)
+  }
+
+  /** @param {number} speed pixels a second the page was already moving at */
+  glideTo(top, speed = 0) {
+    this.target = top
+    this.glide?.kill()
+    const gap = scrollY - top
+    // Never faster than what still ends at the place without passing it.
+    const start = gap === 0 ? 0 : gsap.utils.clamp(-PULL * Math.abs(gap), PULL * Math.abs(gap), speed)
+    const left = (t) => (gap + (start + PULL * gap) * t) * Math.exp(-PULL * t)
+    const rest = left(GLIDE)
+    const clock = { t: 0 }
+    this.glide = gsap.to(clock, {
+      t: GLIDE,
+      duration: GLIDE,
+      ease: "none",
+      onUpdate: () => scrollTo(0, top + left(clock.t) - (rest * clock.t) / GLIDE),
+      onComplete: () => (this.movedAt = 0),
+    })
+    return this.glide
   }
 
   typing(value) {
@@ -57,17 +163,18 @@ export default class PhoneStage {
 
   goto(index) {
     const top = this.stops[gsap.utils.clamp(0, this.stops.length - 1, index)]
-    scrollTo({ top, behavior: "smooth" })
-    return new Promise((resolve) => setTimeout(resolve, 900))
+    return new Promise((resolve) => this.glideTo(top).then(resolve))
   }
 
   update() {
     const y = Math.max(0, scrollY)
     if (y === this.lastY) {
       this.rest(y)
+      this.settle(y)
       return
     }
     this.lastY = y
+    this.movedAt = performance.now()
 
     let i = this.stops.length - 2
     while (i > 0 && y < this.stops[i]) i -= 1
@@ -107,6 +214,22 @@ export default class PhoneStage {
     gsap.set(this.slices, { autoAlpha: 1 })
     gsap.set(this.card, { autoAlpha: 0 })
     this.animations.split.restart()
+  }
+
+  // Whatever else moved the page (a wheel, a keyboard, a screen reader, a link,
+  // bars that came or went), it does not stay between two sections.
+  settle(y) {
+    if (this.finger || this.glide?.isActive() || performance.now() - this.movedAt < STILL) return
+    if (document.documentElement.classList.contains("is-typing") || visualViewport?.scale > 1.01) return
+    const near = (stops) => stops.reduce((a, b) => (Math.abs(b - y) < Math.abs(a - y) ? b : a))
+    const nearest = near(this.rests())
+    if (Math.abs(nearest - y) <= 2) {
+      this.target = nearest
+      return
+    }
+    // Go on the way it was going, unless it had barely left.
+    const ahead = this.rests().filter((stop) => (stop - y) * (y - this.target) > 0)
+    this.glideTo(ahead.length && Math.abs(y - this.target) > innerHeight * 0.12 ? near(ahead) : nearest)
   }
 
   join() {

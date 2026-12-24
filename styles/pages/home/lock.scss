@@ -28,7 +28,7 @@
     width: 26.7rem;
     font-size: 4.5rem;
     margin-left: 4.2rem;
-    margin-top: calc(34.6rem + var(--lift));
+    margin-top: calc(32rem + var(--lift));
   }
 }
 
@@ -71,7 +71,7 @@
   text-align: center;
 
   @include responsive.media("<phone") {
-    margin-top: 3.226rem;
+    margin-top: 2.2rem;
     margin-left: 4.2rem;
     padding: 1.622rem 2.6rem;
     font-size: 1.58325rem;

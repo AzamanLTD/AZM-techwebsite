@@ -3,7 +3,7 @@ import gsap from "gsap/dist/gsap"
 // What each section does when the card arrives. `wait` is how long the card
 // needs to land; `loops` are the parts that keep moving while it is in view.
 export default function createSections({ phone, loops }) {
-  const wait = phone ? 0.05 : 1
+  const wait = phone ? 0.4 : 1
   const timeline = () => gsap.timeline({ paused: true })
 
   const text = (name) => {
