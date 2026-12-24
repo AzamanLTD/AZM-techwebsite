@@ -2,6 +2,7 @@ const express = require("express");
 const compression = require("compression")
 const path = require("path");
 const preloadables = require("./preloadables");
+const { createLinks } = require("./links");
 const app = express();
 const port = process.env.port || 3000;
 
@@ -24,9 +25,14 @@ app.get("/terms", (req, res) => {
   res.render("pages/terms");
 });
 
+const links = createLinks();
+app.use(links);
+
 app.get("/:invalid", (req, res) => {
   res.redirect("/");
 });
+
+app.use((req, res) => links.gone(res));
 
 if (require.main === module) {
   app.listen(port, () => {
