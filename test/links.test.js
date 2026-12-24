@@ -1,6 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const path = require("node:path");
+const vm = require("node:vm");
 const express = require("express");
 const { createLinks } = require("../links");
 
@@ -38,7 +39,7 @@ async function open(link, { env = {}, down = false } = {}) {
   const server = app.listen(0);
   try {
     const res = await fetch(`http://127.0.0.1:${server.address().port}${link}`);
-    return { status: res.status, type: res.headers.get("content-type"), cache: res.headers.get("cache-control"), body: await res.text(), asked };
+    return { status: res.status, type: res.headers.get("content-type"), cache: res.headers.get("cache-control"), referrer: res.headers.get("referrer-policy"), body: await res.text(), asked };
   } finally {
     server.close();
   }
@@ -93,6 +94,28 @@ test("personal links look nothing up and stay out of search engines", async () =
   }
 });
 
+test("a reset link's page is kept nowhere and hands its secret to the app itself", async () => {
+  const r = await open("/reset-password");
+  assert.equal(r.status, 200);
+  assert.equal(r.cache, "no-store");
+  assert.equal(r.referrer, "no-referrer");
+  assert.deepEqual(r.asked, []);
+  assert.match(r.body, /noindex/);
+
+  const script = r.body.match(/<script>([\s\S]*?)<\/script>/)[1];
+  for (const userAgent of ["Android 14", "iPhone"]) {
+    const button = { href: "", dataset: { location: "/reset-password", secret: "" } };
+    vm.runInNewContext(script, {
+      document: { getElementById: () => button },
+      navigator: { userAgent },
+      location: { hash: "#one-use-secret" },
+    });
+    assert.equal(button.href, "azaman://reset-password#one-use-secret");
+  }
+  // Other links are untouched by it.
+  assert.doesNotMatch((await open("/invite/K")).body, /data-secret/);
+});
+
 test("a malformed link is refused before anything is asked", async () => {
   for (const link of ["/business/..%2Fadmin", "/business/BIZ-1%22%3E", "/id/me", "/t/short", "/a/b/c"]) {
     const r = await open(link);
@@ -114,7 +137,9 @@ test("the iPhone file waits for the Apple team", async () => {
   assert.equal((await open("/.well-known/apple-app-site-association")).status, 404);
   const r = await open("/.well-known/apple-app-site-association", { env: { APPLE_TEAM_ID: "AB12CD34EF" } });
   assert.match(r.type, /application\/json/);
-  assert.deepEqual(JSON.parse(r.body).applinks.details[0].appIDs, ["AB12CD34EF.com.azaman.app"]);
+  const [details] = JSON.parse(r.body).applinks.details;
+  assert.deepEqual(details.appIDs, ["AB12CD34EF.com.azaman.app"]);
+  assert.ok(details.components.some((c) => c["/"] === "/reset-password"));
 });
 
 test("the store buttons appear only when the app is in a store", async () => {
