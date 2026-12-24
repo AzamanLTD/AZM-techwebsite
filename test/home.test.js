@@ -87,7 +87,7 @@ test("the shop has one card, and the Susu group has its people", async () => {
   assert.doesNotMatch(html, /card-black-2/);
   assert.equal((html.match(/class="layer__mall__tile"/g) || []).length, 4);
   const people = [...html.matchAll(/<figcaption>(\w+)<span>/g)].map((m) => m[1]);
-  assert.deepEqual(people, ["Pyrax", "Ibrah", "Lamar", "Bella", "Esi"]);
+  assert.deepEqual(people, ["Pyrax", "Ibrah", "Lamar", "Kelvin", "Setso"]);
 });
 
 test("the script's address follows its content", async () => {
