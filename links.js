@@ -53,7 +53,7 @@ const PLAIN = {
   },
   t: {
     title: "Your table is ready",
-    text: "Open this link in Azaman to see the menu, order and pay from your table.",
+    text: "Open this link in Azaman to see the menu, order and ask for the bill from your table.",
     pattern: /^[A-Za-z0-9_-]{16,128}$/,
   },
   request: {
