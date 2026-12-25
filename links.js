@@ -112,6 +112,53 @@ const cedis = (value) => {
   return `GH₵ ${amount.toLocaleString("en-GH", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 };
 
+// Ghana keeps UTC all year.
+const day = (value) => {
+  const at = new Date(value);
+  return value && !Number.isNaN(at.getTime())
+    ? at.toLocaleString("en-GB", { timeZone: "Africa/Accra", day: "numeric", month: "long", year: "numeric" })
+    : null;
+};
+const clock = (value) => new Date(value).toLocaleString("en-GB", { timeZone: "Africa/Accra", hour: "2-digit", minute: "2-digit" });
+
+/** An amount of a receipt as the server has it. Zero is an amount; one it does not have is a dash. */
+const paper = (value) => {
+  const amount = Number(value);
+  if (value === null || value === undefined || value === "" || !Number.isFinite(amount)) return "—";
+  return amount.toLocaleString("en-GH", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+};
+
+const PAID_WITH = { CASH: "Cash", MOMO: "Mobile money", MOBILE_MONEY: "Mobile money", CARD: "Card" };
+
+/** What views/pages/receipt.pug shows of GET /api/public/receipts/:token. */
+function receiptView(receipt) {
+  const cedi = receipt.currency === "GHS";
+  const total = (value) => (cedi && paper(value) !== "—" ? `GH₵ ${paper(value)}` : "—");
+  const shop = text(receipt.shop?.name, 80) || "A shop on Azaman";
+  const branch = receipt.branch || {};
+  return {
+    shop,
+    initial: shop[0].toUpperCase(),
+    logo: webUrl(receipt.shop?.logoUrl),
+    place: [text(branch.label, 80), text(branch.address, 140)].filter(Boolean).join(", ") || null,
+    phone: text(branch.phone, 24) || null,
+    number: text(receipt.number, 60),
+    at: receipt.at,
+    when: day(receipt.at) ? `${day(receipt.at)}, ${clock(receipt.at)}` : "—",
+    lines: (receipt.lines || []).map((line) => ({
+      name: text(line.name, 160), note: text(line.note, 160) || null, quantity: line.quantity,
+      amount: cedi ? paper(line.lineTotal) : "—",
+    })),
+    subtotal: total(receipt.subtotal),
+    taxes: (receipt.taxLines || []).map((tax) => ({ name: text(tax.name, 60), amount: total(tax.amount) })),
+    total: total(receipt.total),
+    paidWith: PAID_WITH[receipt.paidWith] || null,
+    cashGiven: receipt.cashGiven == null ? null : total(receipt.cashGiven),
+    change: total(receipt.change),
+    takenBack: receipt.takenBack ? { amount: total(receipt.takenBack.amount), when: day(receipt.takenBack.at) || "a day not recorded" } : null,
+  };
+}
+
 function createLinks({ env = process.env, fetchJson = readJson(env) } = {}) {
   const router = express.Router();
 
@@ -240,6 +287,24 @@ function createLinks({ env = process.env, fetchJson = readJson(env) } = {}) {
       location: path,
       shareUrl: SITE + path,
     }, 200, "no-store");
+
+  // A receipt from a shop's till, instead of paper. A sale can be taken back
+  // later, so the page is never kept, and the link is not told to other sites.
+  router.get("/r/:token", async (req, res) => {
+    const { token } = req.params;
+    if (!/^[A-Za-z0-9_-]{24}$/.test(token)) return gone(res);
+    res.set("Referrer-Policy", "no-referrer");
+    const answer = await fetchJson(`/api/public/receipts/${token}`);
+    if (answer.status === 404) return gone(res);
+    if (!answer.body?.receipt) {
+      return send(res, {
+        title: "The receipt could not be read just now",
+        text: "It is kept safe. Open this link again in a moment.",
+      }, 503, "no-store");
+    }
+    res.set("Cache-Control", "no-store");
+    return res.render("pages/receipt", receiptView(answer.body.receipt));
+  });
 
   router.get("/susu/invite/:code", (req, res) =>
     RECORD_ID.test(req.params.code)
