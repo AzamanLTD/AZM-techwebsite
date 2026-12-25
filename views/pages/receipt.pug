@@ -1,0 +1,120 @@
+//- The receipt of a sale at a shop's till, for whoever holds its link. Every
+//- figure is the server's; one it does not have is a dash.
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    title Receipt from #{shop} | Azaman
+    meta(name="description" content="A receipt kept on Azaman instead of on paper.")
+    meta(name="robots" content="noindex")
+    meta(name="format-detection" content="telephone=no")
+    link(rel="icon" type="image/x-icon" href="/favicon.ico")
+    link(rel="stylesheet" href="/type.css")
+    meta(property="og:site_name" content="Azaman")
+    meta(property="og:type" content="website")
+    meta(property="og:title" content=`Receipt from ${shop}`)
+    meta(property="og:description" content="A receipt kept on Azaman instead of on paper.")
+    meta(property="og:image" content="https://azaman.tech/og_image.png?v=2")
+    meta(name="twitter:card" content="summary_large_image")
+    style.
+      :root{--upper:#fff;--lower:#e9ece8;--ink:#15181c;--soft:#5a6068;--paper:#fffdf6;--print:#141a2b;--faint:#5d6270;--rule:#141a2b29;--good:#15803d;--stop:#b42318;--slot:#15181c}
+      @media(prefers-color-scheme:dark){:root{--upper:#101113;--lower:#1b1f1d;--ink:#f6f7f8;--soft:#a5abb3;--paper:#e9e3d5;--slot:#000}}
+      *{box-sizing:border-box}
+      body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:linear-gradient(var(--upper) 58%,var(--lower) 72%) fixed;color:var(--ink);font:400 1.0625rem/1.5 aeonik,system-ui,sans-serif}
+      main{width:100%;max-width:27rem;margin:0 auto;padding:1.5rem 1.25rem 2.5rem;flex:1}
+      header{display:flex;align-items:center;gap:.75rem}
+      header img,.mono{width:3rem;height:3rem;flex:none;border-radius:1.05rem;object-fit:cover}
+      .mono{display:grid;place-items:center;background:var(--ink);color:var(--upper);font-weight:500;font-size:1.2rem}
+      h1{font-size:1.35rem;line-height:1.2;font-weight:500;letter-spacing:-.01em;margin:0;overflow-wrap:anywhere}
+      header p{margin:.1rem 0 0;font-size:.95rem;line-height:1.35;color:var(--soft);overflow-wrap:anywhere}
+      header a{color:inherit}
+      .slot{height:.875rem;margin:1.5rem -.25rem 0;border-radius:.5rem;background:var(--slot);position:relative;z-index:1}
+      .paper{position:relative;margin:-.44rem .5rem 0;padding:1.6rem 1.15rem 1.9rem;background:var(--paper);color:var(--print);font-variant-numeric:tabular-nums;-webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat,radial-gradient(circle at 6px 0,#000 6px,transparent 6.5px) bottom left/12px 8px round no-repeat;mask:linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat,radial-gradient(circle at 6px 0,#000 6px,transparent 6.5px) bottom left/12px 8px round no-repeat}
+      .sheet{filter:drop-shadow(0 6px 16px #141a2b24)}
+      .top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;font-size:.9rem;line-height:1.45;color:var(--faint)}
+      .top div{min-width:0;overflow-wrap:anywhere}
+      .stamp{flex:none;margin-top:.15rem;padding:.2rem .7rem;border:2px solid;border-radius:.7rem;color:var(--good);font-weight:500;font-size:1rem;transform:rotate(-6deg)}
+      .stamp.back{color:var(--stop)}
+      ul{list-style:none;margin:1.1rem 0 0;padding:0}
+      li{display:grid;grid-template-columns:1.9rem 1fr auto;gap:.3rem;padding:.6rem 0;border-bottom:1px solid var(--rule);line-height:1.35}
+      li>span{min-width:0;overflow-wrap:anywhere}
+      li small{display:block;font-size:.875rem;color:var(--faint)}
+      li em{font-style:normal;color:var(--faint)}
+      li b,dd{white-space:nowrap;font-weight:400}
+      dl{margin:.7rem 0 0;font-size:.95rem}
+      dl div{display:flex;justify-content:space-between;gap:1rem;padding:.16rem 0}
+      dt{color:var(--faint)}
+      dd{margin:0}
+      .total{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin:.6rem 0 0;padding-bottom:.5rem;border-bottom:3px solid var(--print);border-radius:2px}
+      .total b{font-size:1.8rem;line-height:1.2;letter-spacing:-.02em;font-weight:500;white-space:nowrap}
+      .given{margin:1rem 0 0;color:var(--stop)}
+      .note{margin:1.25rem .5rem 0;font-size:.95rem;color:var(--soft)}
+      .print{display:flex;align-items:center;justify-content:center;width:100%;min-height:3.25rem;margin:1.5rem 0 0;padding:.75rem 1.25rem;border-radius:1.25rem;border:1.5px solid color-mix(in srgb,var(--ink) 22%,transparent);background:none;color:inherit;font:inherit;font-weight:500;cursor:pointer}
+      a:focus-visible,button:focus-visible{outline:3px solid #7c3aed;outline-offset:3px}
+      footer{padding:1.25rem;text-align:center;font-size:.9rem;color:var(--soft)}
+      footer a{color:inherit}
+      @media print{body{background:#fff;color:#000}.slot,.print,.note,footer{display:none}.paper{-webkit-mask:none;mask:none;background:#fff}}
+  body
+    main
+      header
+        if logo
+          img(src=logo alt="")
+        else
+          .mono(aria-hidden="true")= initial
+        div
+          h1= shop
+          if place
+            p= place
+          if phone
+            p
+              a(href="tel:" + phone.replace(/[^+\d]/g, ""))= phone
+      .slot(aria-hidden="true")
+      .sheet
+        section.paper(aria-label="Receipt")
+          .top
+            div
+              div= number
+              time(datetime=at)= when
+            .stamp(class=takenBack ? "back" : "")= takenBack ? "Taken back" : "Paid"
+          ul
+            each line in lines
+              li
+                em= line.quantity
+                span
+                  = line.name
+                  if line.note
+                    small= line.note
+                b= line.amount
+          dl
+            if taxes.length
+              div
+                dt Before tax
+                dd= subtotal
+              each tax in taxes
+                div
+                  dt= tax.name
+                  dd= tax.amount
+          .total
+            span Total
+            b= total
+          dl
+            if paidWith
+              div
+                dt Paid with
+                dd= paidWith
+            if cashGiven
+              div
+                dt Cash given
+                dd= cashGiven
+              div
+                dt Change
+                dd= change
+          if takenBack
+            p.given #{takenBack.amount} was given back on #{takenBack.when}.
+      button.print(type="button" onclick="window.print()") Save or print
+      p.note Anybody with this link can read this receipt. It does not say who bought.
+    footer
+      a(href="/") Azaman
+      |  · 
+      a(href="/privacy") Privacy

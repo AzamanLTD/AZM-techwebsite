@@ -18,7 +18,20 @@ const PRODUCTS = [
   { id: "p2", name: "Waakye", priceGhs: null, priceUsdc: 4, imageUrls: [] },
 ];
 
-async function open(link, { env = {}, down = false } = {}) {
+const TOKEN = "AbCdEfGhIjKlMnOpQrStUvWx";
+const RECEIPT = {
+  orderId: "o1", number: "AZM-20261225-000418206", status: "PAID", at: "2026-12-25T18:42:00.000Z", currency: "GHS",
+  shop: { id: "b1", name: "Ama's <Shop>", logoUrl: "http://img.test/logo.jpg", category: "RETAIL" },
+  branch: { label: "Osu", address: "Oxford Street, Accra", phone: "024 000 0000" },
+  lines: [
+    { name: "Rice 5 kg", note: null, quantity: 2, unitPrice: "95.00", lineTotal: "190.00" },
+    { name: "Shirt", note: "Size: L", quantity: 1, unitPrice: "1050.50", lineTotal: "1050.50" },
+  ],
+  subtotal: "1240.50", taxLines: [{ name: "Levy", amount: "31.01" }], tax: "31.01", total: "1271.51",
+  paidWith: "CASH", cashGiven: "1300.00", change: "28.49", takenBack: null, url: `https://azaman.tech/r/${TOKEN}`, kept: false,
+};
+
+async function open(link, { env = {}, down = false, receipt = RECEIPT } = {}) {
   const asked = [];
   const app = express();
   app.set("views", path.join(__dirname, "..", "views"));
@@ -31,6 +44,7 @@ async function open(link, { env = {}, down = false } = {}) {
       if (p === "/api/business/BIZ-1") return { status: 200, body: { business: STORE } };
       if (p.startsWith("/api/business/BIZ-1/products")) return { status: 200, body: { products: PRODUCTS } };
       if (p.startsWith("/api/storefront/s1/")) return { status: 200, body: { data: { business: { name: "Ama", category: "RETAIL" } } } };
+      if (p === `/api/public/receipts/${TOKEN}`) return { status: 200, body: { success: true, receipt } };
       return { status: 404, body: null };
     },
   });
@@ -148,4 +162,43 @@ test("the store buttons appear only when the app is in a store", async () => {
   assert.doesNotMatch((await open("/invite/K")).body, /<a href="[^"]*">Google Play/);
   const r = await open("/invite/K", { env: { PLAY_STORE_URL: "https://play.google.com/store/apps/details?id=com.azaman.app" } });
   assert.match(r.body, />Google Play<\/a>/);
+});
+
+test("a till receipt shows the server's own figures, is kept nowhere and stays out of search", async () => {
+  const r = await open(`/r/${TOKEN}`);
+  assert.equal(r.status, 200);
+  assert.equal(r.cache, "no-store");
+  assert.equal(r.referrer, "no-referrer");
+  assert.match(r.body, /noindex/);
+  assert.match(r.body, /<h1>Ama's &lt;Shop&gt;<\/h1>/);
+  assert.match(r.body, /AZM-20261225-000418206/);
+  assert.match(r.body, /25 December 2026, 18:42/);
+  assert.match(r.body, /Osu, Oxford Street, Accra/);
+  assert.match(r.body, /href="tel:0240000000"/);
+  for (const words of ["Rice 5 kg", "190.00", "Size: L", "1,050.50", "GH₵ 1,240.50", "Levy", "GH₵ 31.01", "GH₵ 1,271.51", "GH₵ 1,300.00", "GH₵ 28.49"]) {
+    assert.ok(r.body.includes(words), words);
+  }
+  assert.doesNotMatch(r.body, /http:\/\/img\.test|Taken back/);
+  // What a chat app keeps as a preview says the shop, never what was paid.
+  assert.doesNotMatch(r.body.match(/<head>[\s\S]*<\/head>/)[0], /1,271|418206/);
+});
+
+test("a receipt says when the sale was taken back, and never makes up a figure", async () => {
+  const back = await open(`/r/${TOKEN}`, { receipt: { ...RECEIPT, status: "TAKEN_BACK", takenBack: { at: "2026-12-26T09:00:00.000Z", amount: "1271.51" } } });
+  assert.match(back.body, /Taken back/);
+  assert.match(back.body, /GH₵ 1,271\.51 was given back on 26 December 2026/);
+  const old = await open(`/r/${TOKEN}`, { receipt: { ...RECEIPT, branch: null, subtotal: null, taxLines: [], cashGiven: null, change: null, total: null, lines: [{ name: "Bread", note: null, quantity: 1, lineTotal: null }] } });
+  assert.doesNotMatch(old.body, /Cash given|Change|>0\.00<|GH₵ 0/);
+  assert.match(old.body, /—/);
+});
+
+test("a receipt that is not there is a 404; a server that does not answer is said so", async () => {
+  assert.equal((await open(`/r/${"x".repeat(24)}`)).status, 404);
+  const bad = await open("/r/short");
+  assert.equal(bad.status, 404);
+  assert.deepEqual(bad.asked, []);
+  const down = await open(`/r/${TOKEN}`, { down: true });
+  assert.equal(down.status, 503);
+  assert.equal(down.cache, "no-store");
+  assert.match(down.body, /could not be read just now/);
 });
