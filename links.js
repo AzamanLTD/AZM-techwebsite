@@ -29,6 +29,7 @@ const LINK_PATHS = [
   "/id/*",
   "/t/*",
   "/request/*",
+  "/reset-password",
 ];
 
 const KINDS = {
@@ -104,6 +105,7 @@ function createLinks({ env = process.env, fetchJson = readJson(env) } = {}) {
       image: null,
       logo: null,
       location: null,
+      secret: false,
       index: false,
       androidApp: ANDROID_APP,
       playUrl: webUrl(env.PLAY_STORE_URL),
@@ -241,6 +243,19 @@ function createLinks({ env = process.env, fetchJson = readJson(env) } = {}) {
       });
     });
   }
+
+  // A password reset link from an email. Its secret is after the #, which a
+  // browser never sends, so nothing here sees it; the page's own script hands
+  // it to the app.
+  router.get("/reset-password", (req, res) => {
+    res.set("Referrer-Policy", "no-referrer");
+    return send(res, {
+      title: "Choose a new password",
+      text: "Open this link in Azaman to choose a new password. It works once, for a short time.",
+      location: "/reset-password",
+      secret: true,
+    }, 200, "no-store");
+  });
 
   router.gone = gone;
   return router;

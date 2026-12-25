@@ -61,7 +61,7 @@ html(lang="en")
       if location
         //- On Android the script below names the app, so a phone without it
         //- goes to the store page instead of nowhere.
-        a.go#open(href="azaman:/" + location data-location=location data-app=androidApp data-store=playUrl) Open in Azaman
+        a.go#open(href="azaman:/" + location data-location=location data-app=androidApp data-store=playUrl data-secret=secret) Open in Azaman
         if playUrl || appStoreUrl
           .stores
             if playUrl
@@ -79,8 +79,13 @@ html(lang="en")
     script.
       (function () {
         var a = document.getElementById("open");
-        if (!a || !/Android/i.test(navigator.userAgent)) return;
+        if (!a) return;
         var d = a.dataset;
+        if ("secret" in d) {
+          a.href = "azaman:/" + d.location + location.hash;
+          return;
+        }
+        if (!/Android/i.test(navigator.userAgent)) return;
         a.href = "intent://azaman.tech" + d.location + "#Intent;scheme=https;package=" + d.app +
           (d.store ? ";S.browser_fallback_url=" + encodeURIComponent(d.store) : "") + ";end";
       })();
