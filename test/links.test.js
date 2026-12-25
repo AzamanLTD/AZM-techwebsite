@@ -94,8 +94,8 @@ test("personal links look nothing up and stay out of search engines", async () =
   }
 });
 
-test("a reset link's page is kept nowhere and hands its secret to the app itself", async () => {
-  const r = await open("/reset-password");
+for (const name of ["reset-password", "reset-pin", "approve-phone"]) test(`the ${name} page is kept nowhere and hands its secret to the app itself`, async () => {
+  const r = await open(`/${name}`);
   assert.equal(r.status, 200);
   assert.equal(r.cache, "no-store");
   assert.equal(r.referrer, "no-referrer");
@@ -104,13 +104,13 @@ test("a reset link's page is kept nowhere and hands its secret to the app itself
 
   const script = r.body.match(/<script>([\s\S]*?)<\/script>/)[1];
   for (const userAgent of ["Android 14", "iPhone"]) {
-    const button = { href: "", dataset: { location: "/reset-password", secret: "" } };
+    const button = { href: "", dataset: { location: `/${name}`, secret: "" } };
     vm.runInNewContext(script, {
       document: { getElementById: () => button },
       navigator: { userAgent },
       location: { hash: "#one-use-secret" },
     });
-    assert.equal(button.href, "azaman://reset-password#one-use-secret");
+    assert.equal(button.href, `azaman://${name}#one-use-secret`);
   }
   // Other links are untouched by it.
   assert.doesNotMatch((await open("/invite/K")).body, /data-secret/);
@@ -139,7 +139,9 @@ test("the iPhone file waits for the Apple team", async () => {
   assert.match(r.type, /application\/json/);
   const [details] = JSON.parse(r.body).applinks.details;
   assert.deepEqual(details.appIDs, ["AB12CD34EF.com.azaman.app"]);
-  assert.ok(details.components.some((c) => c["/"] === "/reset-password"));
+  for (const path of ["/reset-password", "/reset-pin", "/approve-phone"]) {
+    assert.ok(details.components.some((c) => c["/"] === path), path);
+  }
 });
 
 test("the store buttons appear only when the app is in a store", async () => {

@@ -30,6 +30,8 @@ const LINK_PATHS = [
   "/t/*",
   "/request/*",
   "/reset-password",
+  "/reset-pin",
+  "/approve-phone",
 ];
 
 const KINDS = {
@@ -68,6 +70,22 @@ const PLAIN = {
     title: "A trip on Azaman",
     text: "Open this link in Azaman to see the route, the time and the seats left.",
     pattern: /^[A-Za-z0-9_-]{1,128}$/,
+  },
+};
+
+// Links from an email that carry a secret.
+const SECRET = {
+  "reset-password": {
+    title: "Choose a new password",
+    text: "Open this link in Azaman to choose a new password. It works once, for a short time.",
+  },
+  "reset-pin": {
+    title: "Choose a new PIN",
+    text: "Open this link in Azaman to choose a new PIN. It works once, for a short time.",
+  },
+  "approve-phone": {
+    title: "Sign in on your new phone",
+    text: "Open this link on the phone you are signing in on, or type the code from the email there. If you did not ask for it, someone knows your PIN: open Azaman and set a new one.",
   },
 };
 
@@ -244,18 +262,14 @@ function createLinks({ env = process.env, fetchJson = readJson(env) } = {}) {
     });
   }
 
-  // A password reset link from an email. Its secret is after the #, which a
-  // browser never sends, so nothing here sees it; the page's own script hands
-  // it to the app.
-  router.get("/reset-password", (req, res) => {
-    res.set("Referrer-Policy", "no-referrer");
-    return send(res, {
-      title: "Choose a new password",
-      text: "Open this link in Azaman to choose a new password. It works once, for a short time.",
-      location: "/reset-password",
-      secret: true,
-    }, 200, "no-store");
-  });
+  // The secret is after the #, which a browser never sends, so nothing here
+  // sees it; the page's own script hands it to the app.
+  for (const [name, page] of Object.entries(SECRET)) {
+    router.get(`/${name}`, (req, res) => {
+      res.set("Referrer-Policy", "no-referrer");
+      return send(res, { ...page, location: `/${name}`, secret: true }, 200, "no-store");
+    });
+  }
 
   router.gone = gone;
   return router;
