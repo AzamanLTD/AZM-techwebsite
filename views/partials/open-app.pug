@@ -1,0 +1,15 @@
+//- The link with the id "open" goes straight into the app. On Android it names
+//- the app, so a phone without it goes to the store page instead of nowhere.
+script.
+  (function () {
+    var a = document.getElementById("open");
+    if (!a) return;
+    var d = a.dataset;
+    if ("secret" in d) {
+      a.href = "azaman:/" + d.location + location.hash;
+      return;
+    }
+    if (!/Android/i.test(navigator.userAgent)) return;
+    a.href = "intent://azaman.tech" + d.location + "#Intent;scheme=https;package=" + d.app +
+      (d.store ? ";S.browser_fallback_url=" + encodeURIComponent(d.store) : "") + ";end";
+  })();

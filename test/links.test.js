@@ -153,7 +153,7 @@ test("the iPhone file waits for the Apple team", async () => {
   assert.match(r.type, /application\/json/);
   const [details] = JSON.parse(r.body).applinks.details;
   assert.deepEqual(details.appIDs, ["AB12CD34EF.com.azaman.app"]);
-  for (const path of ["/reset-password", "/reset-pin", "/approve-phone"]) {
+  for (const path of ["/r/*", "/reset-password", "/reset-pin", "/approve-phone"]) {
     assert.ok(details.components.some((c) => c["/"] === path), path);
   }
 });
@@ -179,6 +179,9 @@ test("a till receipt shows the server's own figures, is kept nowhere and stays o
     assert.ok(r.body.includes(words), words);
   }
   assert.doesNotMatch(r.body, /http:\/\/img\.test|Taken back/);
+  // Whoever has the app keeps the receipt there.
+  assert.ok(r.body.includes(`href="azaman://r/${TOKEN}"`));
+  assert.match(r.body, /intent:\/\/azaman\.tech/);
   // What a chat app keeps as a preview says the shop, never what was paid.
   assert.doesNotMatch(r.body.match(/<head>[\s\S]*<\/head>/)[0], /1,271|418206/);
 });
