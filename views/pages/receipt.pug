@@ -50,11 +50,13 @@ html(lang="en")
       .total b{font-size:1.8rem;line-height:1.2;letter-spacing:-.02em;font-weight:500;white-space:nowrap}
       .given{margin:1rem 0 0;color:var(--stop)}
       .note{margin:1.25rem .5rem 0;font-size:.95rem;color:var(--soft)}
+      .keep{margin:1.1rem .5rem 0;text-align:center}
+      .keep a{display:inline-block;padding:.65rem .25rem;color:inherit;font-weight:500;text-underline-offset:.2em}
       .print{display:flex;align-items:center;justify-content:center;width:100%;min-height:3.25rem;margin:1.5rem 0 0;padding:.75rem 1.25rem;border-radius:1.25rem;border:1.5px solid color-mix(in srgb,var(--ink) 22%,transparent);background:none;color:inherit;font:inherit;font-weight:500;cursor:pointer}
       a:focus-visible,button:focus-visible{outline:3px solid #7c3aed;outline-offset:3px}
       footer{padding:1.25rem;text-align:center;font-size:.9rem;color:var(--soft)}
       footer a{color:inherit}
-      @media print{body{background:#fff;color:#000}.slot,.print,.note,footer{display:none}.paper{-webkit-mask:none;mask:none;background:#fff}}
+      @media print{body{background:#fff;color:#000}.slot,.print,.keep,.note,footer{display:none}.paper{-webkit-mask:none;mask:none;background:#fff}}
   body
     main
       header
@@ -113,8 +115,11 @@ html(lang="en")
           if takenBack
             p.given #{takenBack.amount} was given back on #{takenBack.when}.
       button.print(type="button" onclick="window.print()") Save or print
+      p.keep Have the Azaman app? 
+        a#open(href="azaman:/" + location data-location=location data-app=androidApp data-store=playUrl) Keep this receipt in it
       p.note Anybody with this link can read this receipt. It does not say who bought.
     footer
       a(href="/") Azaman
       |  · 
       a(href="/privacy") Privacy
+    include ../partials/open-app.pug

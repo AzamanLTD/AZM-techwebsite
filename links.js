@@ -28,6 +28,7 @@ const LINK_PATHS = [
   "/invite/*",
   "/id/*",
   "/t/*",
+  "/r/*",
   "/request/*",
   "/reset-password",
   "/reset-pin",
@@ -303,7 +304,12 @@ function createLinks({ env = process.env, fetchJson = readJson(env) } = {}) {
       }, 503, "no-store");
     }
     res.set("Cache-Control", "no-store");
-    return res.render("pages/receipt", receiptView(answer.body.receipt));
+    return res.render("pages/receipt", {
+      ...receiptView(answer.body.receipt),
+      location: `/r/${token}`,
+      androidApp: ANDROID_APP,
+      playUrl: webUrl(env.PLAY_STORE_URL),
+    });
   });
 
   router.get("/susu/invite/:code", (req, res) =>

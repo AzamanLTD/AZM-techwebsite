@@ -76,16 +76,4 @@ html(lang="en")
       a(href="/privacy") Privacy
       |  · 
       a(href="/terms") Terms
-    script.
-      (function () {
-        var a = document.getElementById("open");
-        if (!a) return;
-        var d = a.dataset;
-        if ("secret" in d) {
-          a.href = "azaman:/" + d.location + location.hash;
-          return;
-        }
-        if (!/Android/i.test(navigator.userAgent)) return;
-        a.href = "intent://azaman.tech" + d.location + "#Intent;scheme=https;package=" + d.app +
-          (d.store ? ";S.browser_fallback_url=" + encodeURIComponent(d.store) : "") + ";end";
-      })();
+    include ../partials/open-app.pug
